@@ -16,10 +16,13 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'html5', [ 'search-form', 'gallery', 'caption', 'style', 'script' ] );
 } );
 
+// Súbela para obligar a todos los navegadores a descargar de nuevo el CSS y el JS, aunque los archivos no hayan cambiado.
+const REFFKI_VERSION_ASSETS = '2';
+
 add_action( 'wp_enqueue_scripts', function () {
 	$dir = get_template_directory();
 	$uri = get_template_directory_uri();
-	$version = fn ( string $archivo ): string => (string) ( file_exists( "$dir/$archivo" ) ? filemtime( "$dir/$archivo" ) : wp_get_theme()->get( 'Version' ) );
+	$version = fn ( string $archivo ): string => REFFKI_VERSION_ASSETS . '.' . ( file_exists( "$dir/$archivo" ) ? filemtime( "$dir/$archivo" ) : wp_get_theme()->get( 'Version' ) );
 	wp_enqueue_style( 'reffki', "$uri/assets/dist/app.css", [], $version( 'assets/dist/app.css' ) );
 	wp_enqueue_script_module( 'reffki', "$uri/assets/dist/main.js", [], $version( 'assets/dist/main.js' ) );
 	// Los estilos de bloques alteran las medidas del diseño; solo hacen falta en entradas del blog.
@@ -29,6 +32,17 @@ add_action( 'wp_enqueue_scripts', function () {
 		}
 	}
 }, 20 );
+
+// Si los estilos o el script cambiaron (se subió el tema a mano), las páginas guardadas en la caché del servidor
+// siguen apuntando a la versión anterior: se purgan en la primera petición que llegue a PHP.
+add_action( 'init', function () {
+	$dist   = get_template_directory() . '/assets/dist/';
+	$huella = REFFKI_VERSION_ASSETS . '-' . (int) @filemtime( "{$dist}app.css" ) . '-' . (int) @filemtime( "{$dist}main.js" );
+	if ( get_option( 'reffki_huella_dist' ) !== $huella ) {
+		update_option( 'reffki_huella_dist', $huella );
+		do_action( 'litespeed_purge_all' );
+	}
+} );
 
 remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 remove_action( 'wp_print_styles', 'print_emoji_styles' );

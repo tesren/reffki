@@ -1,0 +1,8 @@
+# Archivos de desarrollo del tema: no se sirven por la web (en producción ni siquiera deben subirse) ni se lista el directorio.
+Options -Indexes
+<IfModule mod_alias.c>
+RedirectMatch 403 ^/.*/(docs|tests|tools|node_modules|test-results|\.git|\.superpowers)(/|$)
+</IfModule>
+<FilesMatch "^(package(-lock)?\.json|playwright\.config\.mjs|tailwind\.config\.js|\.gitignore)$">
+	Require all denied
+</FilesMatch>

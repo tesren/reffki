@@ -1,0 +1,14 @@
+<div class="rf-flot flex flex-col gap-2">
+<div class="relative">[text reffki_nombre id:contacto-name class:rf-campo autocomplete:name]<label for="contacto-name" class="rf-etiqueta pointer-events-none absolute left-0 top-6 origin-left text-[19px] font-medium text-[var(--ink-muted)] transition-all duration-200">Nombre</label></div>
+<div class="relative">[text reffki_contacto id:contacto-contact class:rf-campo autocomplete:email]<label for="contacto-contact" class="rf-etiqueta pointer-events-none absolute left-0 top-6 origin-left text-[19px] font-medium text-[var(--ink-muted)] transition-all duration-200">WhatsApp o correo</label></div>
+<div role="radiogroup" aria-label="¿Qué tipo de proyecto tienes?" data-intereses class="flex flex-wrap gap-2.5 pt-7">
+<button type="button" role="radio" aria-checked="false" class="h-11 rounded-full border px-5 text-[15px] font-semibold transition border-[var(--ink-muted)]/50 text-[var(--ink)] hover:border-[var(--ink)]">Turismo</button>
+<button type="button" role="radio" aria-checked="false" class="h-11 rounded-full border px-5 text-[15px] font-semibold transition border-[var(--ink-muted)]/50 text-[var(--ink)] hover:border-[var(--ink)]">Real estate</button>
+<button type="button" role="radio" aria-checked="false" class="h-11 rounded-full border px-5 text-[15px] font-semibold transition border-[var(--ink-muted)]/50 text-[var(--ink)] hover:border-[var(--ink)]">Marcas y empresas</button>
+<button type="button" role="radio" aria-checked="false" class="h-11 rounded-full border px-5 text-[15px] font-semibold transition border-[var(--ink-muted)]/50 text-[var(--ink)] hover:border-[var(--ink)]">Otro</button>
+</div>
+[hidden reffki_interes]
+<div class="relative pt-2">[textarea reffki_objetivo id:contacto-goal class:rf-campo rows:2]<label for="contacto-goal" class="rf-etiqueta pointer-events-none absolute left-0 top-6 origin-left text-[19px] font-medium text-[var(--ink-muted)] transition-all duration-200 !top-8">¿Qué quieres lograr?</label></div>
+[honeypot reffki_web]
+<div class="flex flex-col items-start gap-4 pt-8"><button type="submit" class="inline-flex h-14 items-center justify-center whitespace-nowrap rounded-full px-9 text-[17px] font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[var(--block)] text-[var(--on-block)] hover:opacity-85 min-w-[200px] disabled:opacity-60">Enviar</button><p class="rf-aviso">Al enviar aceptas el <a href="{{aviso-url}}">aviso de privacidad</a>.</p></div>
+</div>

@@ -1,0 +1,34 @@
+// Un comportamiento por archivo.
+import { init as nav } from './nav.js';
+import { init as hero } from './hero.js';
+import { init as ventana } from './modal.js';
+import { init as apariciones } from './reveal.js';
+import { init as carriles } from './carril.js';
+import { init as formularios } from './form.js';
+import { init as videos } from './video.js';
+import { init as pestanas } from './tabs.js';
+import { init as persianas } from './persianas.js';
+import { init as agenda } from './agenda.js';
+import { init as acordeon } from './acordeon.js';
+import { init as filtros } from './filtros.js';
+import { init as reproductor } from './reproductor.js';
+import { init as cuentanos } from './cuentanos.js';
+import { init as galeria } from './galeria.js';
+import { init as reflector } from './reflector.js';
+
+nav();
+hero();
+ventana();
+apariciones();
+carriles();
+formularios();
+videos();
+pestanas();
+persianas();
+agenda();
+acordeon();
+filtros();
+reproductor();
+cuentanos();
+galeria();
+reflector();

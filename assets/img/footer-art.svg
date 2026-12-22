@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs><filter id="w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="21"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+<filter id="c" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.6"></feDisplacementMap></filter></defs>
+
+<!-- ============ ACCENT ============ -->
+<g filter="url(#c)" stroke="var(--blue,#e2d400)" stroke-width="5.4">
+ <path d="M168 92 L196 84 L198 120 L168 114"></path>
+ <path d="M292 140 L300 126 M306 136 L314 122 M320 132 L328 118 M334 128 L342 114"></path>
+</g>
+<!-- shirt stripes (line) -->
+<g filter="url(#c)" stroke="var(--ink-d,#111)" stroke-width="1.8" opacity=".75">
+ <path d="M246 156 L244 258 M258 150 L257 258 M270 148 L270 258 M282 150 L283 258"></path>
+</g>
+
+<!-- ============ BLACK SCRIBBLE FILLS ============ -->
+<g filter="url(#c)" stroke="var(--ink-d,#111)" stroke-width="3">
+ <!-- Nano hair mass -->
+ <path d="M62 60 C56 74 62 86 54 98 C50 108 56 116 50 128 M68 50 C62 66 68 80 62 94 C58 106 64 114 58 126 M74 42 C70 58 76 70 70 84 M66 46 C74 38 86 36 96 40"></path>
+ <!-- camera body hatch -->
+ <path d="M126 98 L126 122 M134 96 L134 124 M142 96 L142 124 M150 96 L150 122 M158 96 L158 122"></path>
+ <!-- André hair -->
+ <path d="M236 52 C244 40 260 36 272 46 M234 58 C246 46 262 44 274 54 M240 48 C250 38 266 38 272 50"></path>
+ <!-- clapper board hatch -->
+ <path d="M292 164 L330 160 M292 174 L322 171 M292 184 L332 180"></path>
+</g>
+
+<!-- ============ LINE ============ -->
+<g filter="url(#w)" stroke="var(--ink-d,#111)" stroke-width="3.6">
+ <!-- ===== NANO ===== -->
+ <!-- face (profile 3/4 to right, eye at viewfinder) -->
+ <path d="M70 66 C70 50 80 42 92 44 C104 46 110 58 108 72 C107 86 100 98 89 99 C80 100 74 92 72 82"></path>
+ <path d="M66 74 C58 50 72 30 94 32 C112 34 118 48 112 62"></path>
+ <path d="M68 74 C60 92 66 104 56 118 C52 126 56 134 50 142"></path>
+ <path d="M104 50 C112 58 114 66 112 74"></path>
+ <!-- eye closed at viewfinder, mouth -->
+ <path d="M96 66 C99 64 102 64 104 66"></path>
+ <path d="M90 88 C94 90 98 89 100 86"></path>
+ <!-- neck -->
+ <path d="M82 98 L82 114 M96 96 L97 112"></path>
+ <!-- blazer -->
+ <path d="M30 256 C30 200 40 150 78 118"></path>
+ <path d="M100 112 C118 118 124 140 126 160"></path>
+ <path d="M78 118 L86 156 L90 128 L96 154 L100 112"></path>
+ <path d="M90 160 L90 256 M126 160 C128 200 128 230 126 256"></path>
+ <!-- camera on shoulder: body, top handle, viewfinder, lens -->
+ <path d="M118 94 L166 92 L168 124 L118 126 Z"></path>
+ <path d="M126 92 L128 80 L156 80 L158 92"></path>
+ <path d="M110 70 L120 70 L120 84 L106 84"></path>
+ <path d="M106 76 L110 76"></path>
+ <path d="M196 84 L208 82 L208 124 L198 120"></path>
+ <!-- arms holding camera -->
+ <path d="M100 116 C112 132 122 132 132 126"></path>
+ <path d="M126 160 C140 150 152 138 158 126"></path>
+ <path d="M132 126 c4 -4 10 -4 12 0 M154 128 c4 -6 10 -6 12 -2"></path>
+ <!-- REC dot -->
+ <path d="M160 100 l1 1"></path>
+
+ <!-- ===== ANDRÉ ===== -->
+ <!-- face -->
+ <path d="M238 68 C237 54 246 46 256 46 C268 46 274 56 273 70 C272 86 265 98 255 99 C246 100 240 90 239 78"></path>
+ <path d="M234 70 C226 46 242 30 260 32 C278 34 284 50 274 64"></path>
+ <!-- eyes nose mouth (smiling, looking at viewer) -->
+ <path d="M249 66 l1 1 M264 66 l1 1"></path>
+ <path d="M257 68 C258 76 257 80 253 81"></path>
+ <path d="M248 87 C253 91 259 91 264 86"></path>
+ <!-- goatee -->
+ <path d="M252 93 C254 98 259 98 261 93 M254 96 l0 4 M258 96 l0 4"></path>
+ <!-- neck collar -->
+ <path d="M250 98 L250 112 M263 97 L264 112"></path>
+ <path d="M240 114 L250 126 L256 116 L264 126 L272 112"></path>
+ <!-- clapper held to the side -->
+ <path d="M284 150 L344 144 L346 194 L286 200 Z"></path>
+ <path d="M284 150 L288 136 L348 112 L350 128 L286 148"></path>
+ <path d="M288 138 l2 2"></path>
+ <!-- arms -->
+ <path d="M272 112 C292 118 300 130 302 150"></path>
+ <path d="M240 114 C214 122 206 160 208 258"></path>
+ <path d="M302 200 C304 220 306 240 306 258"></path>
+ <path d="M246 160 C258 186 272 200 286 196"></path>
+ <path d="M286 196 c-6 -2 -8 -10 -2 -14"></path>
+ <path d="M346 168 C356 168 360 178 352 186 M352 186 C348 196 340 200 330 200"></path>
+ </g>
+</svg>

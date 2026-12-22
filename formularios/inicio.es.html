@@ -1,0 +1,15 @@
+<p class="stf-flab" id="stf-tlab">¿Qué tipo de proyecto buscas?</p>
+<div class="stf-chips" role="group" aria-labelledby="stf-tlab">
+<button type="button" class="stf-chip" aria-pressed="false">Comercial</button>
+<button type="button" class="stf-chip" aria-pressed="false">Real estate</button>
+<button type="button" class="stf-chip" aria-pressed="false">Turismo</button>
+<button type="button" class="stf-chip" aria-pressed="false">Otro</button>
+</div>
+[hidden reffki_tipo]
+<div class="stf-frow">
+<label class="stf-sr" for="stf-nombre">Nombre</label>[text reffki_nombre id:stf-nombre size:20 class:stf-fi autocomplete:name placeholder "Nombre"]
+<label class="stf-sr" for="stf-contacto">WhatsApp o correo</label>[text reffki_contacto id:stf-contacto size:20 class:stf-fi autocomplete:email placeholder "WhatsApp / Correo"]
+</div>
+[honeypot reffki_web]
+<button type="submit" class="stf-send">Enviar</button>
+<p class="stf-aviso">Al enviar aceptas el <a href="{{aviso-url}}">aviso de privacidad</a>.</p>

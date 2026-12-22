@@ -1,0 +1,21 @@
+/* El orden reproduce la cascada del diseño. */
+@import './fonts.css';
+@import './ref/nav.css';
+@import './ref/tokens.css';
+@import 'tailwindcss/base';
+@import './ref/propio.css';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+@import './ref/logos.css';
+@import './ref/carril.css';
+@import './ref/continuo.css';
+@import './ref/clientes.css';
+@import './ref/fab.css';
+@import './ref/footer.css';
+@import './ref/menu.css';
+@import './ref/flecha.css';
+@import './ref/video.css';
+@import './ref/cuentanos.css';
+@import './ref/cuentanos-form.css';
+@import './ref/paginas.css';
+@import './tema.css';

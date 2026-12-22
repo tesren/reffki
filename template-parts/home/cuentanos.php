@@ -12,9 +12,14 @@ $polvo = array_map( fn ( int $i ) => [
 	'o' => $r2( 0.12 + $hash( $i * 8.1 + 3 ) * 0.4 ),
 ], range( 0, 21 ) );
 
-$titular = [ [ 'Cuéntanos', [ 2 => 'cafe', 7 => 'andre' ] ], [ 'tu proyecto', [ 0 => 'nano' ] ] ];
-$frase   = 'todo gran rodaje empieza con una plática';
-$cart    = fn ( string $n ) => reffki_asset( "img/cart/$n.png" );
+// Las ilustraciones van sobre letras concretas (posición => figura), distintas en cada idioma, como en el diseño.
+$ingles  = 'en' === reffki_idioma();
+$titular = [
+	[ __( 'Cuéntanos', 'reffki' ), $ingles ? [ 0 => 'nano', 3 => 'cafe', 5 => 'andre' ] : [ 2 => 'cafe', 7 => 'andre' ] ],
+	[ __( 'tu proyecto', 'reffki' ), $ingles ? [] : [ 0 => 'nano' ] ],
+];
+$frase   = __( 'todo gran rodaje empieza con una plática', 'reffki' );
+$cart    = fn ( string $n ) => reffki_asset( "img/cart/$n.webp" );
 $retraso = fn ( int $n ) => rtrim( rtrim( number_format( $n * 0.035, 3, '.', '' ), '0' ), '.' ) . 's';
 $contacto = reffki_contact();
 $enlaces  = [
@@ -31,11 +36,11 @@ foreach ( $titular as [ $linea, $figuras ] ) {
 	foreach ( mb_str_split( $linea ) as $i => $letra ) {
 		$fig     = $figuras[ $i ] ?? '';
 		$letras .= sprintf( '<span class="stf-ch%s" style="animation-delay: %s;">', $fig ? ' has-fig' : '', esc_attr( $retraso( $n++ ) ) );
-		$letras .= ' ' === $letra ? '&nbsp;' : esc_html( 'cafe' === $fig ? 'e' : $letra );
+		$letras .= ' ' === $letra ? '&nbsp;' : esc_html( 'é' === $letra && 'cafe' === $fig ? 'e' : $letra );
 		if ( 'cafe' === $fig ) {
-			$letras .= sprintf( '<span class="stf-fig stf-fig-cafe" aria-hidden="true"><img class="stf-steam" src="%s" alt="" draggable="false"><img class="stf-cup" src="%s" alt="" draggable="false"></span>', esc_url( $cart( 'steam' ) ), esc_url( $cart( 'cup' ) ) );
+			$letras .= sprintf( '<span class="stf-fig stf-fig-cafe" aria-hidden="true"><img loading="lazy" class="stf-steam" src="%s" alt="" draggable="false"><img loading="lazy" class="stf-cup" src="%s" alt="" draggable="false"></span>', esc_url( $cart( 'steam' ) ), esc_url( $cart( 'cup' ) ) );
 		} elseif ( $fig ) {
-			$letras .= sprintf( '<img class="stf-fig stf-fig-%s" src="%s" alt="" aria-hidden="true" draggable="false">', esc_attr( $fig ), esc_url( $cart( $fig ) ) );
+			$letras .= sprintf( '<img loading="lazy" class="stf-fig stf-fig-%s" src="%s" alt="" aria-hidden="true" draggable="false">', esc_attr( $fig ), esc_url( $cart( $fig ) ) );
 		}
 		$letras .= '</span>';
 	}
@@ -52,7 +57,7 @@ foreach ( $titular as [ $linea, $figuras ] ) {
 		<div class="stf-in">
 			<div class="stf-mid">
 				<div class="stf-stage">
-					<h2 class="stf-h"><span class="stf-sr"><?php echo esc_html( 'Cuéntanos tu proyecto. ' . $frase ); ?></span><span aria-hidden="true"><?php echo $letras; // phpcs:ignore WordPress.Security.EscapeOutput -- armado arriba con esc_*. ?></span></h2>
+					<h2 class="stf-h"><span class="stf-sr"><?php echo esc_html( $titular[0][0] . ' ' . $titular[1][0] . '. ' . $frase ); ?></span><span aria-hidden="true"><?php echo $letras; // phpcs:ignore WordPress.Security.EscapeOutput -- armado arriba con esc_*. ?></span></h2>
 					<svg class="stf-script stf-tag" data-manuscrito="<?php echo esc_attr( $frase ); ?>" data-semilla="3" data-cap="0.3" data-retraso="0.8" aria-hidden="true" focusable="false"></svg>
 				</div>
 				<?php echo reffki_formulario( 'inicio' ); // phpcs:ignore WordPress.Security.EscapeOutput -- CF7 devuelve su propio marcado escapado. ?>

@@ -1,5 +1,5 @@
 <?php
-// Crea los formularios de Contact Form 7 del tema. Se puede ejecutar varias veces: si el formulario ya existe, no lo toca.
+// Crea los formularios de Contact Form 7 del tema, en español e inglés. Se puede ejecutar varias veces: si el formulario ya existe, no lo toca.
 // Uso: tools/php.sh tools/setup-forms.php
 'cli' === PHP_SAPI || exit; // Solo desde la terminal: arranca WordPress y cambia datos.
 $_SERVER['HTTP_HOST'] = 'localhost:8888';
@@ -31,12 +31,20 @@ $definiciones = [
 	],
 ];
 
+// El correo llega en español en los dos idiomas; el de inglés lo dice en el asunto y en el cuerpo.
+$idiomas = [ 'es' => 'es_MX', 'en' => 'en_US' ];
+foreach ( $idiomas as $idioma => $locale ) {
 foreach ( $definiciones as $clave => $d ) {
-	$archivo = "$tema/$clave.es.html";
+	$archivo = "$tema/$clave.$idioma.html";
 	if ( ! file_exists( $archivo ) ) {
 		continue;
 	}
-	$existente = reffki_formulario_id( $clave );
+	if ( 'en' === $idioma ) {
+		$d['titulo'] = str_replace( '(es)', '(en)', $d['titulo'] );
+		$d['asunto'] .= ' (sitio en inglés)';
+		$d['cuerpo'] = "Escribió desde el sitio en inglés.\n" . $d['cuerpo'];
+	}
+	$existente = reffki_formulario_id( $clave, $idioma );
 	if ( $existente ) {
 		// Por omisión no se toca. Con REFFKI_FORMS_ACTUALIZAR=1 solo se vuelve a leer el marcado del archivo.
 		if ( getenv( 'REFFKI_FORMS_ACTUALIZAR' ) ) {
@@ -48,13 +56,17 @@ foreach ( $definiciones as $clave => $d ) {
 			$mail['additional_headers'] = $d['reply'];
 			$actual->set_properties( [ 'form' => file_get_contents( $archivo ), 'mail' => $mail ] );
 			$actual->save();
-			echo "Marcado actualizado: reffki-$clave-es\n";
+			echo "Marcado actualizado: reffki-$clave-$idioma\n";
 		} else {
-			echo "Ya existe: reffki-$clave-es\n";
+			echo "Ya existe: reffki-$clave-$idioma\n";
 		}
 		continue;
 	}
-	$formulario = WPCF7_ContactForm::get_template( [ 'title' => $d['titulo'], 'locale' => 'es_MX' ] );
+	$formulario = WPCF7_ContactForm::get_template( [ 'title' => $d['titulo'], 'locale' => $locale ] );
+	// Los avisos del formulario, en su idioma (salen de languages/{locale}.mo).
+	switch_to_locale( $locale );
+	$mensajes = reffki_formulario_mensajes();
+	restore_previous_locale();
 	$formulario->set_properties( [
 		'form'     => file_get_contents( $archivo ),
 		'mail'     => [
@@ -69,9 +81,10 @@ foreach ( $definiciones as $clave => $d ) {
 			'exclude_blank'      => false,
 		],
 		'mail_2'   => [ 'active' => false ],
-		'messages' => array_merge( $formulario->prop( 'messages' ), reffki_formulario_mensajes() ),
+		'messages' => array_merge( $formulario->prop( 'messages' ), $mensajes ),
 	] );
 	$id = $formulario->save();
-	wp_update_post( [ 'ID' => $id, 'post_name' => "reffki-$clave-es" ] );
-	echo "Creado: reffki-$clave-es (id $id)\n";
+	wp_update_post( [ 'ID' => $id, 'post_name' => "reffki-$clave-$idioma" ] );
+	echo "Creado: reffki-$clave-$idioma (id $id)\n";
+}
 }

@@ -15,7 +15,7 @@ $pista = function () {
 			<div class="svl-g"<?php echo $copia > 0 ? ' aria-hidden="true"' : ''; ?>>
 				<?php foreach ( reffki_verticales() as $vertical ) : ?>
 					<a href="<?php echo esc_url( $vertical['url'] ); ?>" draggable="false" aria-label="<?php echo esc_attr( $vertical['name'] ); ?>"<?php echo $copia > 0 ? ' tabindex="-1"' : ' id="servicios-' . esc_attr( $vertical['id'] ) . '"'; ?> class="svr-card svl-card" style="display: block; color: inherit; cursor: pointer;">
-						<img src="<?php echo esc_url( $vertical['image'] ); ?>" alt="" loading="eager" draggable="false">
+						<img src="<?php echo esc_url( $vertical['image'] ); ?>" alt="" loading="eager" fetchpriority="low" decoding="async" draggable="false">
 						<h3><?php echo esc_html( $vertical['name'] ); ?></h3>
 					</a>
 				<?php endforeach; ?>

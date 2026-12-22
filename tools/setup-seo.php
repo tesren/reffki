@@ -57,6 +57,7 @@ foreach ( $deseado as $clave => $valor ) {
 		$ajustes[ $clave ] = $valor;
 	}
 }
+$ajustes['ld_json_searchbox'] = 0; // el sitio no tiene buscador: no se le anuncia a Google
 update_option( 'autodescription-site-settings', $ajustes );
 
 // 2. Aviso de privacidad: se reutiliza la página borrador que WordPress trae (la política de ejemplo) si nadie la tocó.
@@ -95,12 +96,12 @@ if ( $ejemplo && 'publish' === $ejemplo->post_status && str_contains( $ejemplo->
 // 3. Título y descripción de cada página. El plugin añade « | Reffki Films» solo. Inicio se edita en SEO → Ajustes → Página de inicio.
 $paginas = [
 	[ 'page', 'servicios', 'Servicios de producción audiovisual', 'Producción de video y fotografía para real estate, turismo, marcas y agencias. Desde Puerto Vallarta, con capacidad para filmar en todo México.' ],
-	[ 'page', 'nosotros', 'Nosotros', 'Somos una casa productora de publicidad y cine con base en Puerto Vallarta desde 2014. Un dúo de director y cinefotógrafo cuida la mirada de cada proyecto.' ],
-	[ 'page', 'contacto', 'Contacto', 'Agenda una llamada de 15 minutos o escríbenos por WhatsApp. Cuéntanos tu proyecto de video o fotografía y te respondemos en menos de un día.' ],
-	[ 'page', 'proyectos', 'Proyectos', 'Hospitality, real estate, marcas y cine, filmados desde el Pacífico mexicano. Mira algunos de nuestros proyectos recientes.' ],
-	[ 'page', 'blog', 'Blog', 'Notas desde el set: procesos, aprendizajes y la forma en que pensamos la imagen.' ],
-	[ 'page', 'fotografia', 'Fotografía fija', 'Fotografía de propiedades, hoteles, restaurantes y marcas con la dirección de luz de nuestras películas. Lista para web, redes e impresión.' ],
-	[ 'page', 'aviso-de-privacidad', 'Aviso de privacidad', 'Aviso de privacidad de Reffki Films: qué datos recabamos en el sitio, para qué los usamos y cómo ejercer tus derechos.' ],
+	[ 'page', 'nosotros', 'Nosotros: casa productora en Puerto Vallarta', 'Somos una casa productora de publicidad y cine con base en Puerto Vallarta desde 2014. Un dúo de director y cinefotógrafo cuida la mirada de cada proyecto.' ],
+	[ 'page', 'contacto', 'Contacto: cotiza tu video en Puerto Vallarta', 'Agenda una llamada de 15 minutos o escríbenos por WhatsApp. Cuéntanos tu proyecto de video o fotografía y te respondemos en menos de un día.' ],
+	[ 'page', 'proyectos', 'Proyectos de video, cine y publicidad', 'Hospitality, real estate, marcas y cine, filmados desde el Pacífico mexicano. Mira algunos de nuestros proyectos recientes.' ],
+	[ 'page', 'blog', 'Blog de cine y producción audiovisual', 'Notas desde el set: procesos, aprendizajes y la forma en que pensamos la imagen.' ],
+	[ 'page', 'fotografia', 'Fotografía fija en Puerto Vallarta', 'Fotografía de propiedades, hoteles, restaurantes y marcas con la dirección de luz de nuestras películas. Lista para web, redes e impresión.' ],
+	[ 'page', 'aviso-de-privacidad', 'Aviso de privacidad y datos personales', 'Aviso de privacidad de Reffki Films: qué datos recabamos en el sitio, para qué los usamos y cómo ejercer tus derechos.' ],
 	[ 'vertical', 'real-estate', 'Video para real estate en Puerto Vallarta', 'Video y fotografía para propiedades y desarrollos: capturamos la atmósfera de tu espacio y sus detalles, listo para vender o rentar.' ],
 	[ 'vertical', 'turismo', 'Video para turismo y hospitality', 'Contenido cinematográfico para hoteles y destinos: la luz, el ritmo y la gente de tu destino, listo para campañas, redes y reservas directas.' ],
 	[ 'vertical', 'storytelling', 'Spots y product films para marcas', 'Spots publicitarios y product films con enfoque cinematográfico, del concepto al rodaje con crew completo y entrega lista para web y campañas pagadas.' ],

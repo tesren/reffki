@@ -15,6 +15,7 @@ import { init as reproductor } from './reproductor.js';
 import { init as cuentanos } from './cuentanos.js';
 import { init as galeria } from './galeria.js';
 import { init as reflector } from './reflector.js';
+import { init as youtube } from './youtube.js';
 
 nav();
 hero();
@@ -32,3 +33,4 @@ reproductor();
 cuentanos();
 galeria();
 reflector();
+youtube();

@@ -11,8 +11,6 @@ export const AJUSTES = {
 
 const UNIFORMES = 'uRes uCard uGrid uPos uCnt uOff uRows uPitch uStep uRadius uBlur uStretch uSmear uRainbow uFade uFadeY uTime uWobble uEdge uStart uDepth uCurve uTex'.split(' ');
 const COLUMNAS = 4;
-const CELDA_W = 320;
-const CELDA_H = 240;
 
 function compilar(gl, tipo, fuente) {
 	const sh = gl.createShader(tipo);
@@ -59,7 +57,11 @@ export function iniciar(W, urls) {
 	const U = {};
 	UNIFORMES.forEach((k) => (U[k] = gl.getUniformLocation(pg, k)));
 
-	// Atlas: un cuadro de cada video en una rejilla de 4 columnas de 320×240.
+	// En pantallas angostas las tarjetas son chicas: cuadros más pequeños y 30 por segundo cuidan batería y fluidez.
+	const angosta = W.clientWidth < 810;
+	const CELDA_W = angosta ? 240 : 320;
+	const CELDA_H = angosta ? 180 : 240;
+	// Atlas: un cuadro de cada video en una rejilla de 4 columnas.
 	const N = Math.min(15, urls.length);
 	const rws = Math.ceil(N / COLUMNAS);
 	const atlas = document.createElement('canvas');
@@ -172,6 +174,10 @@ export function iniciar(W, urls) {
 	const bucle = (tm) => {
 		raf = 0;
 		if (!vis) return;
+		if (angosta && last && tm - last < 32) {
+			raf = requestAnimationFrame(bucle);
+			return;
+		}
 		const dt = last ? Math.min(0.05, (tm - last) / 1e3) : 0;
 		last = tm;
 		const ease = 1 - Math.exp(-dt * 2.5);

@@ -101,3 +101,42 @@ test('@visual Contacto: el banner nuevo; el formulario y las preguntas, como en 
     a.forEach((n, i) => expect(Math.abs(n - b[i]), `${sel} [${i}]`).toBeLessThanOrEqual(2));
   }
 });
+
+// El diseño trae el inglés del cliente: se pulsa ENG en la referencia y se compara con la página de /en/.
+test('@visual Inglés: cada página mide y dice lo mismo que el diseño con ENG pulsado', async ({ browser, viewport }) => {
+  test.setTimeout(420_000);
+  const paginas = [
+    ['', 'home', 0, []],
+    ['en/about/', 'nosotros', 3, [1, 2, 3]],
+    ['en/services/', 'servicios', 3, [1, 2, 3]],
+    ['en/projects/', 'proyectos', 2, [1]],
+    ['en/photography/', 'fotografia', 3, [1, 2, 3]],
+    ['en/services/real-estate/', 'vertical-real-estate', 3, [1, 2, 3]],
+    ['en/services/tourism/', 'vertical-turismo', 3, [1, 2, 3]],
+    ['en/services/storytelling/', 'vertical-storytelling', 3, [1, 2, 3]],
+    ['en/services/production/', 'vertical-produccion', 3, [1, 2, 3]],
+    ['en/contact/', 'contacto', 0, [1]],
+  ];
+  const fallos = [];
+  for (const [ruta, hash, secciones, comparar] of paginas) {
+    const { ref, wp } = await openBoth(browser, viewport, { refUrl: `${REF}#${hash}`, wpUrl: WP + (ruta || 'en/'), reducedMotion: 'reduce' });
+    await ref.getByRole('button', { name: 'ENG', exact: true }).first().click();
+    await Promise.all([recorrer(ref), recorrer(wp)]);
+    try {
+      if (secciones) await expectPagina(ref, wp, secciones);
+      if (hash === 'home') {
+        const h = (p) => p.evaluate(() => document.body.scrollHeight);
+        expect(Math.abs((await h(wp)) - (await h(ref))), 'alto de Inicio').toBeLessThanOrEqual(2);
+        await Promise.all([settle(ref, '#contacto-home .stf-form'), settle(wp, '#contacto-home .stf-form')]);
+        await expectArbol(ref, wp, '#contacto-home .stf-h', '#contacto-home .stf-h', { ignorar: ['.stf-sr', '.stf-steam'] });
+        await expectArbol(ref, wp, '#contacto-home .stf-links', '#contacto-home .stf-links', { ignorar: ['.stf-sr', '.stf-hand', '.stf-hand *'] });
+        await expectSame(ref, wp, [['chips', '#contacto-home .stf-chips', '#contacto-home .stf-chips'], ['enviar', '#contacto-home .stf-send', '#contacto-home .stf-send']]);
+      }
+      for (const n of comparar) await expectArbol(ref, wp, seccion(n), seccion(n), { ignorar: hash === 'contacto' ? ['canvas', 'template'] : BOTONES_ENLACE });
+    } catch (e) {
+      fallos.push(`${hash}: ${e.message.slice(0, 700)}`);
+    }
+    await Promise.all([ref.context().close(), wp.context().close()]);
+  }
+  expect(fallos.join('\n\n')).toBe('');
+});

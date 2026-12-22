@@ -11,8 +11,8 @@ const php = (archivo, ...args) => execFileSync('tools/php.sh', [`tests/php/${arc
 const video = (accion) => JSON.parse(php('video-prueba', accion).split('\n').at(-1));
 const desborde = (p) => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 test.describe.configure({ mode: 'serial' });
-test.beforeAll(() => { video('limpiar'); php('entrada-prueba', 'borrar'); php('pagina-prueba', 'borrar'); });
-test.afterAll(() => { video('limpiar'); php('entrada-prueba', 'borrar'); php('pagina-prueba', 'borrar'); });
+test.beforeAll(() => { php('galeria-prueba', 'restaurar'); video('limpiar'); php('entrada-prueba', 'borrar'); php('pagina-prueba', 'borrar'); });
+test.afterAll(() => { php('galeria-prueba', 'restaurar'); video('limpiar'); php('entrada-prueba', 'borrar'); php('pagina-prueba', 'borrar'); });
 
 // ───────── Carga y sin JavaScript ─────────
 test('Inicio carga limpio: fuentes locales, sin errores ni 404, y sin JavaScript todo se ve', async ({ page, browser, viewport }) => {
@@ -411,6 +411,90 @@ test('Servicios: las pestañas cambian el texto y se operan con flechas; Proyect
   await expect(pr.locator('[role="dialog"]')).toHaveCount(0);
 });
 
+test('galerías (vertical y Fotografía fija): se ve lo elegido en sus campos, en orden y también en inglés; sin fotos, las del tema', async ({ browser, viewport }) => {
+  const fotos = async (ruta) => {
+    const p = await abrir(browser, viewport, WP + ruta);
+    const datos = await p.evaluate(() => ({
+      galeria: [...document.querySelectorAll('.vtg-i img')].map((i) => i.getAttribute('src').split('/').pop()),
+      alt: [...document.querySelectorAll('.vtg-i img')].map((i) => i.alt).join('|'),
+      filtros: document.querySelectorAll('.vtg-f button').length,
+      fondo: getComputedStyle(document.querySelector('.vtc-bg')).backgroundImage.split('/').pop().replace(/["')]/g, ''),
+    }));
+    await p.context().close();
+    return datos;
+  };
+  for (const [cual, rutas, prefijo] of [['turismo', ['servicios/turismo/', 'en/services/tourism/'], 'tur'], ['fotografia', ['fotografia/', 'en/photography/'], 'foto']]) {
+    php('galeria-prueba', 'poner', cual);
+    for (const ruta of rutas) expect(await fotos(ruta), ruta).toEqual({ galeria: ['prueba-reffki-b.jpg', 'prueba-reffki-a.jpg'], alt: '|Texto alternativo de prueba', filtros: 0, fondo: 'prueba-reffki-fondo.jpg' });
+    expect(JSON.parse(php('galeria-prueba', 'cajas', cual)), cual).toEqual({ es: 1, en: 0 });
+    php('galeria-prueba', 'vaciar', cual);
+    const sin = await fotos(rutas[0]);
+    expect([sin.galeria, sin.fondo], cual).toEqual([Array.from({ length: 9 }, (_, i) => `${prefijo}-grid-${i + 1}.jpg`), `${prefijo}-ban-2.jpg`]);
+    php('galeria-prueba', 'restaurar');
+  }
+});
+
+test('SEO: cada página tiene un solo h1 con texto y los datos estructurados no anuncian un buscador que no existe', async ({ request }) => {
+  const rutas = ['', 'en/', 'servicios/', 'en/services/', 'nosotros/', 'contacto/', 'proyectos/', 'blog/', 'fotografia/', 'aviso-de-privacidad/', 'servicios/turismo/', 'hold-it-back/'];
+  for (const ruta of rutas) {
+    const html = await (await request.get(WP + ruta)).text();
+    const h1 = [...html.matchAll(/<h1[^>]*>(.*?)<\/h1>/gs)].map((m) => m[1].replace(/<img[^>]*alt="([^"]*)"[^>]*>/g, '$1').replace(/<[^>]+>/g, '').trim());
+    expect(h1.length, `/${ruta}: ${h1}`).toBe(1);
+    expect(h1[0].length, `/${ruta}: ${h1[0]}`).toBeGreaterThan(3);
+    expect(html.includes('SearchAction'), ruta).toBe(false);
+  }
+});
+
+test('Google Tag Manager: está en todas las páginas y carga cuando la página ya terminó', async ({ browser, viewport }) => {
+  const contexto = await browser.newContext({ viewport });
+  for (const ruta of ['', 'en/', 'nosotros/']) {
+    const html = await (await contexto.request.get(WP + ruta)).text();
+    expect(html, ruta).toContain('googletagmanager.com/ns.html?id=GTM-TTWVHL3L');
+    expect(html, ruta).not.toMatch(/<script[^>]+src=["'][^"']*googletagmanager/);
+  }
+  const p = await contexto.newPage();
+  let cargada = false;
+  const pedidos = [];
+  p.on('load', () => { cargada = true; });
+  p.on('request', (r) => r.url().includes('googletagmanager.com/gtm.js?id=GTM-TTWVHL3L') && pedidos.push(cargada));
+  await p.goto(WP, { waitUntil: 'load' });
+  await expect.poll(() => pedidos.length).toBe(1);
+  expect(pedidos).toEqual([true]);
+  expect(await p.evaluate(() => window.dataLayer[0].event)).toBe('gtm.js');
+  await contexto.close();
+});
+
+test('rendimiento: cada página baja solo lo que usa, imágenes ligeras y YouTube no carga hasta dar play', async ({ browser, viewport }) => {
+  const ver = async (ruta) => {
+    const contexto = await browser.newContext({ viewport });
+    const p = await contexto.newPage();
+    const pedidos = [];
+    p.on('request', (r) => pedidos.push(r.url()));
+    await p.goto(WP + ruta, { waitUntil: 'load' });
+    return { p, pide: (re) => pedidos.filter((u) => re.test(u)), cerrar: () => contexto.close() };
+  };
+  const inicio = await ver('');
+  expect(inicio.pide(/sbi-styles|sb-tokens/)).toEqual([]);
+  expect(inicio.pide(/assets\/(media\/[\w-]+|img\/(cart|logos|laureles)\/[\w-]+|img\/reffki-\w+)\.(png|jpg)/)).toEqual([]);
+  await expect(inicio.p.locator('[data-px="hero-logo"]')).toHaveAttribute('fetchpriority', 'high');
+  await inicio.cerrar();
+  const nosotros = await ver('nosotros/');
+  expect(nosotros.pide(/sbi-styles/).length).toBe(1);
+  await nosotros.cerrar();
+  const galeria = await ver('servicios/real-estate/');
+  expect(await galeria.p.locator('.vtg-i img, .vtc-m img').evaluateAll((l) => l.filter((i) => !/\.webp \d+w/.test(i.srcset) || !i.sizes).length)).toBe(0);
+  await galeria.cerrar();
+  const blog = await ver('blog/');
+  await expect(blog.p.locator('.bl-i img').first()).not.toHaveAttribute('loading', 'lazy');
+  await blog.cerrar();
+  const entrada = await ver('hold-it-back/');
+  expect(entrada.pide(/youtube(-nocookie)?\.com/)).toEqual([]);
+  await expect(entrada.p.locator('.reffki-contenido iframe')).toHaveCount(0);
+  await entrada.p.locator('a.rf-yt').click();
+  await expect(entrada.p.locator('.reffki-contenido iframe')).toHaveAttribute('src', /youtube-nocookie\.com\/embed\/PyKIsAWZV0k\?.*autoplay=1/);
+  await entrada.cerrar();
+});
+
 test('verticales y Fotografía: Real Estate filtra como el diseño, «Conoce más» y «agenda» llevan a la agenda, WhatsApp abre en pestaña nueva y un slug desconocido da 404', async ({ browser, viewport }) => {
   const { ref, wp } = await openRuta(browser, viewport, 'real-estate', { refRuta: 'vertical-real-estate', wpRuta: 'servicios/real-estate' });
   const visibles = (p) => p.locator('.vtg-i').evaluateAll((l) => l.map((e) => getComputedStyle(e).opacity));
@@ -434,7 +518,7 @@ test('Blog: una entrada publicada sale en el listado, su página muestra categor
   const url = php('entrada-prueba', 'crear');
   const lista = await abrir(browser, viewport, WP + 'blog/');
   await expect(lista.locator('.bl-s')).toHaveCount(0);
-  const tarjeta = lista.locator('a.bl-c');
+  const tarjeta = lista.locator('a.bl-c').first(); // la de prueba es la más nueva
   await expect(tarjeta.locator('h3')).toHaveText('Entrada de prueba Reffki');
   await expect(tarjeta).toHaveAttribute('href', url);
   const e = await abrir(browser, viewport, url);
@@ -511,6 +595,6 @@ test('clases: el CSS compilado no genera utilidades que el diseño no tiene (ni 
     for (const c of codigo.split(/[\s"'`<>=;{}]+/)) if (/[a-z]/i.test(c)) candidatos.add(c);
     for (const [, lista] of codigo.replace(/<\?php[\s\S]*?\?>/g, ' ').matchAll(/class="([^"]*)"/g)) lista.split(/\s+/).forEach((c) => enClass.add(c));
   }
-  const propias = new Set(['motion-reduce:hidden', 'rf-fila', 'rf-flot', 'rf-campo', 'rf-etiqueta', 'rf-form', 'bl-pag', 'bl-volver', 'reffki-contenido', 'rf-aviso', 'stf-aviso']);
+  const propias = new Set(['motion-reduce:hidden', 'rf-fila', 'rf-flot', 'rf-campo', 'rf-etiqueta', 'rf-form', 'bl-pag', 'bl-volver', 'reffki-contenido', 'rf-aviso', 'stf-aviso', 'rf-ig', 'rf-yt']);
   expect([...candidatos].filter((c) => !propias.has(c) && (/[-:[/]/.test(c) || enClass.has(c)) && existe(propio, c) && !existe(hojas, c))).toEqual([]);
 });

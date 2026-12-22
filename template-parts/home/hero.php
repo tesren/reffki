@@ -34,7 +34,7 @@ $respaldo = ob_get_clean();
 	</div>
 	<div data-px="hero-centro" data-centro class="relative z-20 flex max-w-[1000px] flex-col items-center px-6 text-center">
 		<h1 class="m-0 leading-[0]">
-			<img data-px="hero-logo" src="<?php echo esc_url( reffki_asset( 'img/reffki-negro.png' ) ); ?>" alt="REFFKI" draggable="false" class="block h-auto dark:hidden [filter:drop-shadow(0_0_14px_var(--glow-a))_drop-shadow(0_0_46px_var(--glow-b))]" style="width: clamp(220px, 30vw, 440px);">
+			<img data-px="hero-logo" src="<?php echo esc_url( reffki_asset( 'img/reffki-negro.webp' ) ); ?>" fetchpriority="high" alt="<?php esc_attr_e( 'Reffki Films, casa productora en Puerto Vallarta', 'reffki' ); ?>" draggable="false" class="block h-auto dark:hidden [filter:drop-shadow(0_0_14px_var(--glow-a))_drop-shadow(0_0_46px_var(--glow-b))]" style="width: clamp(220px, 30vw, 440px);">
 		</h1>
 		<a data-px="hero-cta" href="<?php echo esc_url( reffki_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer" class="mt-10 inline-flex h-14 items-center justify-center rounded-full px-9 text-[17px] font-semibold transition-transform focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 gap-3" style="background: #0E0F12; color: #fff;"><?php esc_html_e( 'Cotiza tu proyecto', 'reffki' ); ?></a>
 		<p data-px="hero-lugar" class="mt-9 text-[13px] font-medium uppercase tracking-[0.14em] text-[var(--ink)] [text-shadow:0_0_8px_var(--glow-t1)]"><?php esc_html_e( 'La casa productora del pacífico.', 'reffki' ); ?></p>

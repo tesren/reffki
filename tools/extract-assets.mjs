@@ -103,7 +103,7 @@ for (const ruta of ['servicios', 'nosotros', 'contacto', 'proyectos', 'fotografi
   }
 }
 // Las imágenes que el CSS pide por ruta relativa al diseño se apuntan a donde las guarda el tema (el CSS va en assets/dist/).
-const rutas = (css) => css.replace(/url\(cart\//g, 'url(../img/cart/').replace(/url\(logo-1x1-letras\.png\)/g, 'url(../media/logo-1x1-letras.png)');
+const rutas = (css) => css.replace(/url\(cart\//g, 'url(../img/cart/').replace(/buceo-dk\.png/g, 'buceo-dk.webp').replace(/url\(logo-1x1-letras\.png\)/g, 'url(../media/logo-1x1-letras.png)');
 escribir('assets/src/css/ref/paginas.css', rutas(nuevos.join('\n')) + '\n');
 
 // Imágenes incrustadas en otras páginas: se guardan con su extensión real.

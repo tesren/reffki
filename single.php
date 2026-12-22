@@ -3,11 +3,11 @@
 defined( 'ABSPATH' ) || exit;
 get_header();
 $pagina_blog = (int) get_option( 'page_for_posts' );
-$url_blog    = $pagina_blog ? get_permalink( $pagina_blog ) : home_url( '/blog/' );
+$url_blog    = $pagina_blog ? get_permalink( $pagina_blog ) : reffki_url( 'blog' );
 while ( have_posts() ) :
 	the_post();
 	$categoria  = reffki_categoria_entrada();
-	$imagen     = get_the_post_thumbnail_url( null, 'full' );
+	$imagen     = get_the_post_thumbnail_url( null, 'reffki-ancha' );
 	?>
 <article>
 	<div class="pt-36 md:pt-52">
@@ -22,7 +22,7 @@ while ( have_posts() ) :
 	</div>
 	<div class="mx-auto w-full max-w-[1320px] px-6 md:px-10">
 		<?php if ( $imagen ) : ?>
-			<div class="bl-i" style="aspect-ratio: 16 / 8.4; margin-top: clamp(40px, 5vw, 72px);"><img src="<?php echo esc_url( $imagen ); ?>" alt=""></div>
+			<div class="bl-i" style="aspect-ratio: 16 / 8.4; margin-top: clamp(40px, 5vw, 72px);"><img src="<?php echo esc_url( $imagen ); ?>" alt=""<?php echo reffki_srcset( (int) get_post_thumbnail_id(), '(min-width: 1320px) 1240px, 100vw' ); // phpcs:ignore WordPress.Security.EscapeOutput ?> fetchpriority="high"></div>
 		<?php endif; ?>
 		<div class="reffki-contenido"><?php the_content(); ?></div>
 		<div class="ft-cta" style="padding-top: clamp(48px, 6vw, 88px);">

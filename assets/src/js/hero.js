@@ -29,11 +29,13 @@ export function init() {
 	// Con "reducir movimiento" no se reproduce nada: el carrusel no se muestra.
 	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	const carrusel = hero.querySelector('[data-hero-carrusel]');
-	// Los videos del carrusel empiezan a bajar cuando la página ya cargó.
+	// Los videos del carrusel empiezan a bajar cuando la página ya cargó y el navegador está desocupado.
+	// Con «ahorro de datos» activado no bajan: se ve la cuadrícula fija.
 	const arrancar = () => {
 		const urls = JSON.parse(carrusel.dataset.urls || '[]');
-		if (!iniciar(carrusel, urls)) mostrarRespaldo(carrusel);
+		if (navigator.connection?.saveData || !iniciar(carrusel, urls)) mostrarRespaldo(carrusel);
 	};
-	if (document.readyState === 'complete') arrancar();
-	else window.addEventListener('load', arrancar, { once: true });
+	const alDesocuparse = () => (window.requestIdleCallback ? requestIdleCallback(arrancar, { timeout: 2000 }) : setTimeout(arrancar, 200));
+	if (document.readyState === 'complete') alDesocuparse();
+	else window.addEventListener('load', alDesocuparse, { once: true });
 }

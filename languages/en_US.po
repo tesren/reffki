@@ -1,0 +1,911 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Reffki\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 11:47-0600\n"
+"PO-Revision-Date: 2026-12-22 00:00+0000\n"
+"Last-Translator: Reffki\n"
+"Language-Team: Reffki\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: 404.php:7
+msgid "Error 404"
+msgstr "Error 404"
+
+#: 404.php:10
+msgid "Esta página no existe."
+msgstr "This page doesn't exist."
+
+#: 404.php:11
+msgid ""
+"Puede que el enlace haya cambiado. Estas son las rutas principales del sitio:"
+msgstr "The link may have changed. These are the main sections of the site:"
+
+#: 404.php:13
+msgid "Volver al inicio"
+msgstr "Back to home"
+
+#: 404.php:14 inc/formularios.php:63
+#: template-parts/comunes/whatsapp-flotante.php:5
+#: template-parts/contacto/entrada.php:14
+msgid "Escríbenos por WhatsApp"
+msgstr "Message us on WhatsApp"
+
+#: 404.php:17 template-parts/cabecera.php:5 template-parts/cabecera.php:18
+#: template-parts/pie.php:17 template-parts/servicios/intro.php:6
+msgid "Servicios"
+msgstr "Services"
+
+#: 404.php:18 page-proyectos.php:5
+msgid "Proyectos"
+msgstr "Projects"
+
+#: 404.php:19 template-parts/cabecera.php:5 template-parts/pie.php:18
+msgid "Nosotros"
+msgstr "About"
+
+#: 404.php:20 home.php:6 template-parts/pie.php:20
+msgid "Blog"
+msgstr "Blog"
+
+#: 404.php:21 template-parts/cabecera.php:5
+#: template-parts/home/cuentanos.php:65 template-parts/pie.php:19
+msgid "Contacto"
+msgstr "Contact"
+
+#: home.php:7
+msgid ""
+"Notas desde el set: procesos, aprendizajes y la forma en que pensamos la "
+"imagen."
+msgstr "Notes from set: process, lessons and how we think about the image."
+
+#: home.php:20
+msgid "Más entradas"
+msgstr "More posts"
+
+#: home.php:21
+msgid "← Más recientes"
+msgstr "← Newer"
+
+#: home.php:22
+msgid "Anteriores →"
+msgstr "Older →"
+
+#: inc/campos.php:62
+msgid "Video de Inicio"
+msgstr "Home video"
+
+#: inc/campos.php:69 inc/imagenes.php:54
+msgid "Video"
+msgstr "Video"
+
+#. translators: %d: peso máximo recomendado en MB
+#: inc/campos.php:74
+#, php-format
+msgid ""
+"Archivo MP4 (H.264), de 1920×1080 o 1280×720, de %d MB o menos. Si no subes "
+"uno, Inicio usa el video que trae el tema."
+msgstr ""
+"MP4 file (H.264), 1920×1080 or 1280×720, %d MB or less. If you don't upload "
+"one, the home page uses the video that comes with the theme."
+
+#: inc/campos.php:80
+msgid "Imagen de portada (opcional)"
+msgstr "Poster image (optional)"
+
+#: inc/campos.php:82
+msgid ""
+"Se ve mientras el video carga. Un cuadro del propio video funciona bien."
+msgstr "Shown while the video loads. A frame from the video works well."
+
+#: inc/campos.php:100
+msgid ""
+"El video de Inicio no es un MP4, así que no se usa: Inicio muestra el video "
+"que trae el tema. Convierte el archivo a MP4 (H.264) y vuelve a subirlo."
+msgstr ""
+"The home video is not an MP4, so it isn't used: the home page shows the "
+"video that comes with the theme. Convert the file to MP4 (H.264) and upload "
+"it again."
+
+#. translators: 1: peso del video, 2: peso recomendado
+#: inc/campos.php:109
+#, php-format
+msgid ""
+"El video de Inicio pesa %1$s MB. Para que la portada cargue rápido conviene "
+"que pese %2$d MB o menos; pide una versión más ligera."
+msgstr ""
+"The home video is %1$s MB. For the home page to load fast it should be %2$d "
+"MB or less; ask for a lighter version."
+
+#: inc/campos.php:138 inc/campos.php:165
+msgid "Galería"
+msgstr "Gallery"
+
+#: inc/campos.php:144
+msgid "Filtro (Real Estate)"
+msgstr "Filter (Real Estate)"
+
+#: inc/campos.php:147
+msgid "Sin filtro"
+msgstr "No filter"
+
+#: inc/campos.php:158
+msgid "Fotos de la galería"
+msgstr "Gallery photos"
+
+#: inc/campos.php:168
+msgid ""
+"Se muestran en este orden (arrastra para cambiarlo), en tres columnas: "
+"conviene un múltiplo de 3. Para los filtros de Real Estate, edita cada foto "
+"y elige el suyo. Sin fotos, se ven las que trae el tema."
+msgstr ""
+"Shown in this order (drag to change it), in three columns: a multiple of 3 "
+"works best. For the Real Estate filters, edit each photo and pick its "
+"filter. With no photos, the ones that come with the theme are shown."
+
+#: inc/campos.php:172
+msgid "Foto de la tarjeta de cotización"
+msgstr "Quote card photo"
+
+#: inc/campos.php:177
+msgid "Fondo de la tarjeta de cotización"
+msgstr "Quote card background"
+
+#: inc/campos.php:187
+msgid "Las fotos de esta galería se administran en su versión en español."
+msgstr "This gallery's photos are managed in its Spanish version."
+
+#: inc/content.php:27
+msgid "Hola Reffki, me gustaría platicar de un proyecto."
+msgstr "Hi Reffki, I'd like to talk about a project."
+
+#: inc/content.php:28
+msgid ""
+"Hola Reffki, tengo un hotel o destino y me gustaría platicar de un proyecto."
+msgstr ""
+"Hi Reffki, I have a hotel or destination and I'd like to talk about a "
+"project."
+
+#: inc/content.php:29
+msgid ""
+"Hola Reffki, tengo un desarrollo o propiedad y me gustaría platicar de un "
+"proyecto."
+msgstr ""
+"Hi Reffki, I have a development or property and I'd like to talk about a "
+"project."
+
+#: inc/content.php:30
+msgid "Hola Reffki, tengo una marca y me gustaría platicar de un proyecto."
+msgstr "Hi Reffki, I have a brand and I'd like to talk about a project."
+
+#: inc/content.php:88 inc/content.php:152
+msgid "Real Estate"
+msgstr "Real Estate"
+
+#: inc/content.php:89 inc/content.php:160 inc/content.php:294
+#: inc/content.php:296 inc/content.php:327
+msgid "Turismo"
+msgstr "Tourism"
+
+#: inc/content.php:90 inc/content.php:167 inc/content.php:297
+msgid "Storytelling"
+msgstr "Storytelling"
+
+#: inc/content.php:91 inc/content.php:174
+msgid "Servicios de producción"
+msgstr "Production services"
+
+#: inc/content.php:92 inc/content.php:137 inc/content.php:181
+#: template-parts/pie.php:21
+msgid "Fotografía fija"
+msgstr "Still photography"
+
+#: inc/content.php:106
+msgid "Director de fotografía · Departamento comercial"
+msgstr "Director of photography · Sales"
+
+#: inc/content.php:107 inc/content.php:113
+msgid "CEO"
+msgstr "CEO"
+
+#: inc/content.php:108
+msgid ""
+"Su mirada define la luz, la atmósfera y el pulso visual de cada proyecto, "
+"del largometraje a la campaña de marca."
+msgstr ""
+"His eye defines the light, atmosphere and visual pulse of every project, "
+"from feature film to brand campaign."
+
+#: inc/content.php:112
+msgid "Director · Finanzas"
+msgstr "Director · Finance"
+
+#: inc/content.php:114
+msgid ""
+"Traduce la idea de cada marca en una narrativa clara y cuida que el rodaje y "
+"la entrega avancen con orden."
+msgstr ""
+"He translates each brand's idea into a clear narrative and makes sure the "
+"shoot and delivery move forward in order."
+
+#: inc/content.php:126
+msgid "Creatividad"
+msgstr "Creativity"
+
+#: inc/content.php:126
+msgid "Calidad"
+msgstr "Quality"
+
+#: inc/content.php:126
+msgid "Confianza"
+msgstr "Trust"
+
+#: inc/content.php:126
+msgid "Autenticidad"
+msgstr "Authenticity"
+
+#: inc/content.php:133
+msgid "Producción audiovisual"
+msgstr "Motion production services"
+
+#: inc/content.php:134
+msgid ""
+"Reffki ofrece servicios de producción completos para llevar la visión de "
+"nuestros clientes a la pantalla. Desde Puerto Vallarta y con capacidad para "
+"filmar en todo México, entregamos soluciones a la medida con un crew "
+"multidisciplinario y una red de colaboradores."
+msgstr ""
+"Reffki offers complete production services to bring our clients’ vision to "
+"the screen. From Puerto Vallarta, with full capabilities to shoot anywhere "
+"in Mexico, we deliver tailored solutions through our multidisciplinary crew "
+"and network of collaborators."
+
+#: inc/content.php:138
+msgid ""
+"Fotografía fija con el mismo criterio de nuestro cine: luz, encuadre y "
+"atmósfera para propiedades, hoteles, marcas y experiencias. Imágenes listas "
+"para web, campañas y redes."
+msgstr ""
+"Still photography with the same eye as our films: light, framing and "
+"atmosphere for properties, hotels, brands and experiences. Images ready for "
+"web, campaigns and social."
+
+#: inc/content.php:153
+msgid "Capturamos la atmósfera de tu espacio."
+msgstr "We capture the atmosphere of your space."
+
+#: inc/content.php:155
+msgid "¿Qué propiedad quieres mostrar?"
+msgstr "Which property do you want to show?"
+
+#: inc/content.php:156
+msgid ""
+"Capturamos la atmósfera de tu espacio, sus comodidades y los detalles de "
+"cada rincón para crear un resultado extraordinario, listo para reservar o "
+"vender."
+msgstr ""
+"We capture the atmosphere of your space, its amenities and the details of "
+"every corner to create an extraordinary result, ready to be booked or sold."
+
+#: inc/content.php:161
+msgid "Capturamos la luz, el ritmo y la gente de tu destino."
+msgstr "We capture the light, rhythm and people of your destination."
+
+#: inc/content.php:163
+msgid "¿Qué quieres que sientan tus huéspedes antes de llegar?"
+msgstr "What should your guests feel before they arrive?"
+
+#: inc/content.php:164
+msgid ""
+"Capturamos la luz, el ritmo y la gente de tu destino para que cada huésped "
+"sienta el viaje antes de llegar. Contenido cinematográfico listo para "
+"campañas, redes y reservas directas."
+msgstr ""
+"We capture the light, rhythm and people of your destination so every guest "
+"feels the trip before they arrive. Cinematic content ready for campaigns, "
+"social and direct bookings."
+
+#: inc/content.php:168
+msgid "Tu marca, dirigida con un enfoque cinematográfico."
+msgstr "Your brand, directed with a cinematic approach."
+
+#: inc/content.php:170
+msgid "¿Qué tiene tu marca que todavía nadie ha contado?"
+msgstr "What does your brand have that nobody has told yet?"
+
+#: inc/content.php:171
+msgid ""
+"Spots publicitarios y product films que compiten por percepción, no por "
+"precio. Del concepto al rodaje con crew completo, y una entrega profesional "
+"pensada para web, pantallas y campañas pagadas."
+msgstr ""
+"Commercials and product films that compete on perception, not price. From "
+"concept to a full-crew shoot, with a professional delivery built for web, "
+"screens and paid campaigns."
+
+#: inc/content.php:175
+msgid "Tu crew en el Pacífico mexicano."
+msgstr "Your crew on Mexico's Pacific coast."
+
+#: inc/content.php:177
+msgid "¿Dónde y cuándo es tu rodaje?"
+msgstr "Where and when is your shoot?"
+
+#: inc/content.php:178
+msgid ""
+"Para agencias y productoras que filman en Puerto Vallarta y Riviera Nayarit. "
+"Crew local, equipo, locaciones y permisos coordinados por un productor "
+"responsable, con presupuesto por días de trabajo."
+msgstr ""
+"For agencies and production companies shooting in Puerto Vallarta and "
+"Riviera Nayarit. Local crew, gear, locations and permits run by one "
+"accountable producer, budgeted by shoot days."
+
+#: inc/content.php:182
+msgid "Luz, encuadre y atmósfera."
+msgstr "Light, framing and atmosphere."
+
+#: inc/content.php:184
+msgid "¿Qué quieres fotografiar?"
+msgstr "What do you want to shoot?"
+
+#: inc/content.php:185
+msgid ""
+"Para propiedades, hoteles, restaurantes y marcas. La misma dirección de luz "
+"y encuadre de nuestras películas, en fotografía lista para web, redes e "
+"impresión."
+msgstr ""
+"For properties, hotels, restaurants and brands. The same light and framing "
+"as our films, in photography ready for web, social and print."
+
+#: inc/content.php:244
+msgid "Rentas"
+msgstr "Rentals"
+
+#: inc/content.php:245
+msgid "Ventas"
+msgstr "Sales"
+
+#: inc/content.php:246
+msgid "Villas"
+msgstr "Villas"
+
+#: inc/content.php:254
+msgid "¿Cómo aportamos valor?"
+msgstr "How do we add value?"
+
+#: inc/content.php:255
+msgid ""
+"Transformamos ideas en historias audiovisuales que conectan con tu audiencia "
+"y generan valor para tu marca. Combinamos calidad cinematográfica con un "
+"proceso ordenado, para que cada proyecto avance con claridad desde el primer "
+"día."
+msgstr ""
+"We turn ideas into audiovisual stories that connect with your audience and "
+"create value for your brand. We combine cinematic quality with an orderly "
+"process, so every project moves forward with clarity from day one."
+
+#: inc/content.php:258
+msgid "¿Cuál es el nivel de calidad?"
+msgstr "What is the level of quality?"
+
+#: inc/content.php:259
+msgid ""
+"Premium con criterio. Cada proyecto se filma con la cámara que necesita, de "
+"cine digital a formatos ligeros, y recibes material listo para distribuirse "
+"en cualquier canal."
+msgstr ""
+"Premium with judgment. Each project is shot on the camera it needs, from "
+"digital cinema to lightweight formats, and you receive material ready to "
+"distribute on any channel."
+
+#: inc/content.php:262
+msgid "¿Cómo trabajamos?"
+msgstr "How do we work?"
+
+#: inc/content.php:263
+msgid ""
+"Empezamos con una llamada de 15 minutos. Después armamos la preproducción "
+"(concepto, guion, shotlist y plan de rodaje) y te enviamos una propuesta "
+"clara. Con contrato y anticipo pasamos al rodaje y la postproducción. "
+"Revisas los cortes en Vimeo y recibes la entrega final."
+msgstr ""
+"We start with a 15-minute call. Then we build the pre-production (concept, "
+"script, shot list and shooting plan) and send you a clear proposal. With a "
+"contract and deposit we move on to the shoot and post-production. You review "
+"the cuts on Vimeo and receive the final delivery."
+
+#: inc/content.php:266
+msgid "¿Cuánto cuesta?"
+msgstr "How much does it cost?"
+
+#: inc/content.php:267
+msgid ""
+"Cada proyecto se cotiza a la medida, por días reales de trabajo "
+"(preproducción, rodaje y postproducción) y el equipo que se utiliza. Sin "
+"paquetes genéricos y sin sorpresas: todo extra se documenta antes de "
+"producirse. Para iniciar se paga un anticipo, y el esquema de pagos queda "
+"definido en la propuesta."
+msgstr ""
+"Each project is quoted to measure, by real days of work (pre-production, "
+"shoot and post-production) and the equipment used. No generic packages and "
+"no surprises: every extra is documented before it is produced. A deposit "
+"starts the project, and the payment schedule is set in the proposal."
+
+#: inc/content.php:270
+msgid "¿Cuántas revisiones incluye y cuándo se entrega?"
+msgstr "How many revisions are included and when is it delivered?"
+
+#: inc/content.php:271
+msgid ""
+"Incluimos tres revisiones de edición, que se hacen en Vimeo. La fecha de "
+"entrega queda definida en la propuesta, según el alcance."
+msgstr ""
+"We include three editing revisions, done on Vimeo. The delivery date is set "
+"in the proposal, depending on scope."
+
+#: inc/content.php:274
+msgid "¿Hacen servicios de producción?"
+msgstr "Do you offer production services?"
+
+#: inc/content.php:275
+msgid ""
+"Sí. Si ya tienes tu proyecto o tu agencia, nos encargamos de la producción "
+"en Puerto Vallarta y la costa del Pacífico: crew local, renta de equipo, "
+"scouting de locaciones, permisos y logística, con un productor responsable "
+"al frente."
+msgstr ""
+"Yes. If you already have your project or agency, we handle production in "
+"Puerto Vallarta and the Pacific coast: local crew, equipment rental, "
+"location scouting, permits and logistics, with a producer in charge."
+
+#: inc/content.php:293
+msgid "Hospitality"
+msgstr "Hospitality"
+
+#: inc/content.php:293
+msgid "Un hotel filmado como destino, no como inventario."
+msgstr "A hotel filmed as a destination, not as inventory."
+
+#: inc/content.php:294
+msgid "Un lugar contado por su atmósfera, no por su lista de atractivos."
+msgstr "A place told through its atmosphere, not its list of attractions."
+
+#: inc/content.php:295 inc/content.php:296 inc/content.php:326
+msgid "Real estate"
+msgstr "Real estate"
+
+#: inc/content.php:295
+msgid "Una propiedad que se recorre con la mirada antes de pisarla."
+msgstr "A property you walk through with your eyes before stepping in."
+
+#: inc/content.php:296
+msgid "Arquitectura y selva en el mismo encuadre."
+msgstr "Architecture and jungle in the same frame."
+
+#: inc/content.php:296
+msgid "Hotel · San Pancho"
+msgstr "Hotel · San Pancho"
+
+#: inc/content.php:296
+msgid "Ver archivo actual ↗ · Subir a Vimeo"
+msgstr "View current file ↗ · Upload to Vimeo"
+
+#: inc/content.php:297 inc/content.php:317
+msgid "Marcas"
+msgstr "Brands"
+
+#: inc/content.php:297
+msgid ""
+"Medicina estética con la calma y precisión que el paciente espera sentir."
+msgstr ""
+"Aesthetic medicine with the calm and precision patients expect to feel."
+
+#: inc/content.php:297
+msgid "Turismo médico"
+msgstr "Medical tourism"
+
+#: inc/content.php:297
+msgid "Ver archivo actual ↗ · Elegir pieza"
+msgstr "View current file ↗ · Choose piece"
+
+#: inc/content.php:298
+msgid "Cine y documental"
+msgstr "Film & documentary"
+
+#: inc/content.php:298
+msgid "Cine documental con ritmo y fotografía de largometraje."
+msgstr "Documentary cinema with rhythm and feature-film cinematography."
+
+#: inc/content.php:315
+msgid "Todos"
+msgstr "All"
+
+#: inc/content.php:316
+msgid "Retratos"
+msgstr "Portraits"
+
+#: inc/content.php:318
+msgid "Lugares"
+msgstr "Places"
+
+#: inc/content.php:319
+msgid "Experiencias"
+msgstr "Experiences"
+
+#: inc/content.php:326
+msgid "Cómo preparar tu propiedad para un rodaje"
+msgstr "How to prepare your property for a shoot"
+
+#: inc/content.php:326
+msgid "Luz, orden y horarios: lo que hace que una casa se vea como se vive."
+msgstr "Light, order and timing: what makes a home look the way it feels."
+
+#: inc/content.php:327
+msgid "Por qué el video vende destinos antes que la foto"
+msgstr "Why video sells destinations before photos do"
+
+#: inc/content.php:327
+msgid "El deseo de estar ahí empieza en los primeros tres segundos."
+msgstr "The desire to be there starts in the first three seconds."
+
+#: inc/content.php:328
+msgid "Detrás de cámara"
+msgstr "Behind the scenes"
+
+#: inc/content.php:328
+msgid "Un día en set con el crew de Reffki"
+msgstr "A day on set with the Reffki crew"
+
+#: inc/content.php:328
+msgid "Del call sheet a la última toma, así se ve una producción por dentro."
+msgstr "From call sheet to last take, this is a production from the inside."
+
+#: inc/formularios.php:18
+msgid "Gracias. Te escribimos muy pronto."
+msgstr "Thank you. We will be in touch soon."
+
+#: inc/formularios.php:19 inc/formularios.php:21 inc/formularios.php:27
+msgid ""
+"No pudimos enviar tu mensaje. Intenta de nuevo o escríbenos por WhatsApp."
+msgstr ""
+"We couldn't send your message. Please try again or message us on WhatsApp."
+
+#: inc/formularios.php:20 inc/formularios.php:26
+msgid "Revisa los campos marcados."
+msgstr "Please check the highlighted fields."
+
+#: inc/formularios.php:22
+msgid "Campo obligatorio."
+msgstr "Required field."
+
+#: inc/formularios.php:23
+msgid "Escribe un correo válido."
+msgstr "Please enter a valid email."
+
+#: inc/formularios.php:24
+msgid "El texto es demasiado largo."
+msgstr "The text is too long."
+
+#: inc/formularios.php:25
+msgid "El texto es demasiado corto."
+msgstr "The text is too short."
+
+#. translators: %s: nombre de quien escribió
+#: inc/formularios.php:71
+#, php-format
+msgid "¡Gracias, %s! Te escribimos muy pronto."
+msgstr "Thanks, %s! We'll be in touch soon."
+
+#: inc/formularios.php:91
+msgid "Escribe tu nombre."
+msgstr "Please enter your name."
+
+#: inc/formularios.php:96
+msgid "Déjanos un WhatsApp o correo válido."
+msgstr "Please leave a valid WhatsApp or email."
+
+#. translators: %s: título del video
+#: inc/imagenes.php:61
+#, php-format
+msgid "Reproducir video: %s"
+msgstr "Play video: %s"
+
+#: inc/tipos.php:7
+msgid "Verticales"
+msgstr "Verticals"
+
+#: inc/tipos.php:7
+msgid "Vertical"
+msgstr "Vertical"
+
+#: page-proyectos.php:6
+msgid ""
+"Hospitality, real estate, marcas y cine, filmados desde el Pacífico mexicano."
+msgstr ""
+"Hospitality, real estate, brands and film, shot from the Mexican Pacific."
+
+#: single.php:29
+msgid "¿Tienes una propiedad que mostrar?"
+msgstr "Have a property to show?"
+
+#: single.php:31
+msgid "← Volver al blog"
+msgstr "← Back to the blog"
+
+#: single.php:32 template-parts/comunes/carril.php:37
+#: template-parts/home/hero.php:39 template-parts/vertical/cotiza.php:17
+msgid "Cotiza tu proyecto"
+msgstr "Get a quote"
+
+#: template-parts/blog/tarjeta.php:24
+msgid "Próximamente"
+msgstr "Coming soon"
+
+#: template-parts/cabecera.php:15
+msgid "Principal"
+msgstr "Main"
+
+#: template-parts/cabecera.php:30
+msgid "Idioma"
+msgstr "Language"
+
+#: template-parts/comunes/carril.php:36
+msgid "Elige una vertical. Producimos casi cualquier idea."
+msgstr "Pick a vertical. We produce just about anything."
+
+#: template-parts/comunes/manifiesto.php:4
+msgid ""
+"Imágenes para marcas, espacios y experiencias que se rehúsan a ser "
+"ordinarias."
+msgstr "Images for brands, spaces and experiences that refuse to be ordinary."
+
+#: template-parts/comunes/whatsapp-flotante.php:7
+msgid "Escríbenos"
+msgstr "Message us"
+
+#: template-parts/contacto/agenda.php:6
+msgid "Agenda una llamada de 15 minutos"
+msgstr "Book a 15-minute call"
+
+#: template-parts/contacto/agenda.php:8 template-parts/modal-video.php:8
+msgid "Cerrar"
+msgstr "Close"
+
+#: template-parts/contacto/agenda.php:9
+msgid "Calendario para agendar una llamada de 15 minutos"
+msgstr "Calendar to book a 15-minute call"
+
+#: template-parts/contacto/agenda.php:10
+msgid "¿No carga el calendario?"
+msgstr "Calendar not loading?"
+
+#: template-parts/contacto/agenda.php:10
+msgid "Ábrelo en Cal.com"
+msgstr "Open it on Cal.com"
+
+#: template-parts/contacto/entrada.php:10
+msgid "Hablemos de tu proyecto."
+msgstr "Let's talk about your project."
+
+#: template-parts/contacto/entrada.php:11
+msgid "Agenda una llamada de 15 minutos o escríbenos por WhatsApp."
+msgstr "Book a 15-minute call or message us on WhatsApp."
+
+#: template-parts/contacto/entrada.php:13
+msgid "Agenda una llamada"
+msgstr "Book a call"
+
+#: template-parts/contacto/escribenos.php:6
+msgid "¿Prefieres escribirnos?"
+msgstr "Prefer to write?"
+
+#: template-parts/contacto/escribenos.php:7
+msgid "Déjanos tus datos y te contactamos."
+msgstr "Leave your details and we'll reach out."
+
+#: template-parts/contacto/escribenos.php:19
+msgid "Recibido."
+msgstr "Received."
+
+#: template-parts/contacto/escribenos.php:20
+msgid "Respondemos en menos de 1 día."
+msgstr "We reply within 1 day."
+
+#: template-parts/contacto/preguntas.php:5
+msgid "Preguntas frecuentes"
+msgstr "Frequently asked questions"
+
+#: template-parts/home/clientes.php:3
+msgid "Clientes"
+msgstr "Clients"
+
+#: template-parts/home/clientes.php:14
+msgid "Cada proyecto se diseña a medida."
+msgstr "Every project is designed around your brand."
+
+#: template-parts/home/cuentanos.php:18
+msgid "Cuéntanos"
+msgstr "Tell us"
+
+#: template-parts/home/cuentanos.php:19
+msgid "tu proyecto"
+msgstr "your project"
+
+#: template-parts/home/cuentanos.php:21
+msgid "todo gran rodaje empieza con una plática"
+msgstr "every great shoot started with a talk"
+
+#: template-parts/home/cuentanos.php:26
+msgid "escríbenos ahora"
+msgstr "message us now"
+
+#: template-parts/home/cuentanos.php:27
+msgid "mira lo que hacemos"
+msgstr "see what we make"
+
+#: template-parts/home/cuentanos.php:50 template-parts/modal-video.php:23
+msgid "Cuéntanos tu proyecto"
+msgstr "Tell us about your project"
+
+#: template-parts/home/cuentanos.php:76
+msgid "Copiar correo"
+msgstr "Copy email address"
+
+#: template-parts/home/flecha.php:6
+msgid "Seguir bajando"
+msgstr "Keep scrolling"
+
+#: template-parts/home/hero.php:37
+msgid "Reffki Films, casa productora en Puerto Vallarta"
+msgstr "Reffki Films, film production company in Puerto Vallarta"
+
+#: template-parts/home/hero.php:40
+msgid "La casa productora del pacífico."
+msgstr "Worldwide film company"
+
+#: template-parts/home/laureles.php:9
+msgid "Selección oficial en festivales"
+msgstr "Official selection at festivals"
+
+#: template-parts/home/logos.php:10
+msgid "Marcas que confían"
+msgstr "Brands that trust us"
+
+#. translators: %s: nombre del cliente
+#: template-parts/home/logos.php:25
+#, php-format
+msgid "%s en Instagram"
+msgstr "%s on Instagram"
+
+#: template-parts/home/video.php:8
+msgid "Ver reel completo"
+msgstr "Watch full reel"
+
+#: template-parts/home/video.php:10
+msgid "Creamos historias audiovisuales"
+msgstr "We create audiovisual stories"
+
+#: template-parts/home/video.php:14 template-parts/home/video.php:27
+msgid "Reproducir"
+msgstr "Play"
+
+#: template-parts/home/video.php:20
+msgid "Línea de tiempo"
+msgstr "Timeline"
+
+#: template-parts/home/video.php:26
+msgid "Retroceder 10 segundos"
+msgstr "Back 10 seconds"
+
+#: template-parts/home/video.php:28
+msgid "Adelantar 10 segundos"
+msgstr "Forward 10 seconds"
+
+#: template-parts/home/video.php:31
+msgid "Activar sonido"
+msgstr "Unmute"
+
+#: template-parts/home/video.php:32
+msgid "Volumen"
+msgstr "Volume"
+
+#: template-parts/home/video.php:36
+msgid "Pantalla completa"
+msgstr "Fullscreen"
+
+#: template-parts/home/video.php:42
+msgid "que conectan y generan valor."
+msgstr "that connect and generate value."
+
+#: template-parts/modal-video.php:21
+msgid "Ver video completo"
+msgstr "Watch full video"
+
+#: template-parts/nosotros/equipo.php:19
+msgctxt "título de la página"
+msgid "Nosotros"
+msgstr "About us"
+
+#: template-parts/nosotros/equipo.php:24
+msgid "Ilustración de Nano y André saludando"
+msgstr "Illustration of Nano and André waving"
+
+#: template-parts/nosotros/instagram.php:11
+msgid "En Instagram"
+msgstr "On Instagram"
+
+#: template-parts/nosotros/texto.php:9
+msgid ""
+"Somos una casa productora de publicidad y cine con base en Puerto Vallarta "
+"desde 2014. Detrás de cada proyecto hay un dúo de director y cinefotógrafo, "
+"André González y Diego Ruvalcaba, que cuida la mirada de principio a fin."
+msgstr ""
+"We are an advertising and film production house based in Puerto Vallarta "
+"since 2014. Behind every project is a director and cinematographer duo, "
+"André González and Diego Ruvalcaba, who look after the vision from start to "
+"finish."
+
+#: template-parts/pie.php:32
+msgid "Disponibles a nivel mundial"
+msgstr "Available worldwide"
+
+#: template-parts/pie.php:35
+msgid "Contacto directo"
+msgstr "Direct contact"
+
+#: template-parts/pie.php:36
+msgid "Directores:"
+msgstr "Directors:"
+
+#: template-parts/pie.php:46
+msgid "Menú"
+msgstr "Menu"
+
+#: template-parts/pie.php:50
+msgid "Ilustración de Nano con cámara y André con claqueta"
+msgstr "Illustration of Diego and André"
+
+#: template-parts/pie.php:54
+msgid "Aviso de privacidad"
+msgstr "Privacy notice"
+
+#: template-parts/proyectos/filtros.php:2
+msgid "Filtrar por"
+msgstr "Filter by"
+
+#. translators: %s: nombre del proyecto
+#: template-parts/proyectos/tarjeta.php:8
+#, php-format
+msgid "Ver proyecto: %s"
+msgstr "View project: %s"
+
+#: template-parts/proyectos/tarjeta.php:11
+msgid "Ver proyecto"
+msgstr "View project"
+
+#: template-parts/vertical/cotiza.php:18
+msgid "o agenda una llamada"
+msgstr "or book a call"
+
+#: template-parts/vertical/galeria.php:7
+msgid "Portafolio"
+msgstr "Portfolio"
+
+#: template-parts/vertical/galeria.php:10
+msgid "Todo"
+msgstr "All"
+
+#: template-parts/vertical/titular.php:9
+msgid "Conoce más"
+msgstr "Learn more"
+
+#~ msgid "Fotos de la vertical"
+#~ msgstr "Vertical photos"
+
+#~ msgid "Las fotos de esta vertical se administran en su versión en español."
+#~ msgstr "This vertical's photos are managed in its Spanish version."

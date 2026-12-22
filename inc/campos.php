@@ -10,6 +10,13 @@ const REFFKI_META_VIDEO  = 'reffki_video_inicio';  // ID del adjunto (video MP4)
 const REFFKI_META_POSTER = 'reffki_video_poster';  // ID de la imagen de portada (opcional)
 const REFFKI_VIDEO_MB    = 20;                     // peso recomendado: por encima de esto, el administrador avisa
 
+// Verticales (ID de imágenes de la biblioteca) y, en cada imagen, su filtro y su encuadre.
+const REFFKI_META_GALERIA   = 'reffki_galeria_fotos';
+const REFFKI_META_COTIZA    = 'reffki_foto_cotiza';
+const REFFKI_META_FONDO     = 'reffki_foto_fondo';
+const REFFKI_META_CATEGORIA = 'reffki_categoria';
+const REFFKI_META_ENCUADRE  = 'reffki_encuadre'; // object-position; solo lo pone la migración
+
 /**
  * El video que se ve en Inicio: el subido en la página de portada, o el que trae el tema.
  *
@@ -17,7 +24,8 @@ const REFFKI_VIDEO_MB    = 20;                     // peso recomendado: por enci
  * @return array{src: string, poster: string} `poster` va vacío si el video elegido no tiene portada propia.
  */
 function reffki_video_inicio( int $pagina_id = 0 ): array {
-	$pagina_id = $pagina_id ?: (int) get_option( 'page_on_front' );
+	// La portada en inglés usa el video subido en la portada en español.
+	$pagina_id = reffki_traducido( $pagina_id ?: (int) get_option( 'page_on_front' ), 'es' );
 	$defecto   = [
 		'src'    => reffki_asset( 'media/inicio.mp4' ),
 		'poster' => reffki_asset( 'media/poster/inicio.jpg' ),
@@ -34,14 +42,15 @@ function reffki_video_inicio( int $pagina_id = 0 ): array {
 	];
 }
 
+/** ID de la entrada que se está editando en el administrador, o 0. */
+function reffki_editando_id(): int {
+	return is_admin() ? (int) ( $_GET['post'] ?? $_POST['post_ID'] ?? 0 ) : 0; // phpcs:ignore WordPress.Security.NonceVerification -- solo lectura del ID para decidir qué cajas mostrar.
+}
+
 /** ¿Se está editando la página de portada en el administrador? */
 function reffki_editando_portada(): bool {
-	if ( ! is_admin() ) {
-		return false;
-	}
-	$portada  = (int) get_option( 'page_on_front' );
-	$editando = (int) ( $_GET['post'] ?? $_POST['post_ID'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification -- solo lectura del ID para decidir si mostrar la caja.
-	return $portada && $editando === $portada;
+	$portada = reffki_traducido( (int) get_option( 'page_on_front' ), 'es' );
+	return $portada && reffki_editando_id() === $portada;
 }
 
 add_filter( 'rwmb_meta_boxes', function ( array $cajas ): array {
@@ -102,5 +111,79 @@ add_action( 'admin_notices', function () {
 				REFFKI_VIDEO_MB
 			) )
 		);
+	}
+} );
+
+/* ───────── Fotos de las verticales ───────── */
+
+/** URL de una imagen de la biblioteca (reducida si es enorme), o '' si ya no existe. */
+function reffki_foto_url( int $id, string $tamano = 'reffki-ancha' ): string {
+	return $id && wp_attachment_is_image( $id ) ? (string) wp_get_attachment_image_url( $id, $tamano ) : '';
+}
+
+/** ¿Se está editando la versión en inglés de una galería? Sus fotos son las de la versión en español. */
+function reffki_editando_galeria_en_ingles(): bool {
+	$editando = reffki_editando_id();
+	if ( ! $editando || ! function_exists( 'pll_get_post_language' ) || 'en' !== pll_get_post_language( $editando ) ) {
+		return false;
+	}
+	$foto = reffki_galeria_entrada( 'foto' );
+	return 'vertical' === get_post_type( $editando ) || ( $foto && reffki_traducido( $foto, 'en' ) === $editando );
+}
+
+add_filter( 'rwmb_meta_boxes', function ( array $cajas ): array {
+	// El filtro de cada foto se elige en su ficha, al editarla desde la galería o la biblioteca.
+	$cajas[] = [
+		'id'          => 'reffki_caja_categoria',
+		'title'       => __( 'Galería', 'reffki' ),
+		'post_types'  => [ 'attachment' ],
+		'media_modal' => true,
+		'fields'      => [
+			[
+				'id'          => REFFKI_META_CATEGORIA,
+				'name'        => __( 'Filtro (Real Estate)', 'reffki' ),
+				'type'        => 'select',
+				'options'     => reffki_galeria_categorias(),
+				'placeholder' => __( 'Sin filtro', 'reffki' ),
+			],
+		],
+	];
+	if ( reffki_editando_galeria_en_ingles() ) {
+		return $cajas;
+	}
+	// En las páginas, la caja solo sale en Fotografía fija.
+	$foto    = reffki_galeria_entrada( 'foto' );
+	$cajas[] = [
+		'id'         => 'reffki_caja_fotos',
+		'title'      => __( 'Fotos de la galería', 'reffki' ),
+		'post_types' => [ $foto && reffki_editando_id() === $foto ? 'page' : 'vertical' ],
+		'context'    => 'normal',
+		'priority'   => 'high',
+		'fields'     => [
+			[
+				'id'         => REFFKI_META_GALERIA,
+				'name'       => __( 'Galería', 'reffki' ),
+				'type'       => 'image_advanced',
+				'max_status' => false,
+				'desc'       => __( 'Se muestran en este orden (arrastra para cambiarlo), en tres columnas: conviene un múltiplo de 3. Para los filtros de Real Estate, edita cada foto y elige el suyo. Sin fotos, se ven las que trae el tema.', 'reffki' ),
+			],
+			[
+				'id'   => REFFKI_META_COTIZA,
+				'name' => __( 'Foto de la tarjeta de cotización', 'reffki' ),
+				'type' => 'single_image',
+			],
+			[
+				'id'   => REFFKI_META_FONDO,
+				'name' => __( 'Fondo de la tarjeta de cotización', 'reffki' ),
+				'type' => 'single_image',
+			],
+		],
+	];
+	return $cajas;
+} );
+
+add_action( 'admin_notices', function () {
+	if ( reffki_editando_galeria_en_ingles() ) {
+		printf( '<div class="notice notice-info"><p>%s</p></div>', esc_html__( 'Las fotos de esta galería se administran en su versión en español.', 'reffki' ) );
 	}
 } );

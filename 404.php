@@ -10,15 +10,15 @@ get_header();
 		<h2><?php esc_html_e( 'Esta página no existe.', 'reffki' ); ?></h2>
 		<p class="pg-sub" style="margin-inline: auto;"><?php esc_html_e( 'Puede que el enlace haya cambiado. Estas son las rutas principales del sitio:', 'reffki' ); ?></p>
 		<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(26px, 3vw, 40px);">
-			<a class="vt-btn" style="margin-top: 0;" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Volver al inicio', 'reffki' ); ?></a>
+			<a class="vt-btn" style="margin-top: 0;" href="<?php echo esc_url( reffki_inicio_url() ); ?>"><?php esc_html_e( 'Volver al inicio', 'reffki' ); ?></a>
 			<a class="ft-b" style="height: 54px; padding-inline: 30px; align-items: center; border: 1px solid var(--rule); background: transparent; color: var(--ink);" href="<?php echo esc_url( reffki_whatsapp_url() ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'Escríbenos por WhatsApp', 'reffki' ); ?></a>
 		</div>
 		<div class="vt-nx">
-			<a href="<?php echo esc_url( home_url( '/servicios/' ) ); ?>"><?php esc_html_e( 'Servicios', 'reffki' ); ?></a>
-			<a href="<?php echo esc_url( home_url( '/proyectos/' ) ); ?>"><?php esc_html_e( 'Proyectos', 'reffki' ); ?></a>
-			<a href="<?php echo esc_url( home_url( '/nosotros/' ) ); ?>"><?php esc_html_e( 'Nosotros', 'reffki' ); ?></a>
-			<a href="<?php echo esc_url( home_url( '/blog/' ) ); ?>"><?php esc_html_e( 'Blog', 'reffki' ); ?></a>
-			<a href="<?php echo esc_url( home_url( '/contacto/' ) ); ?>"><?php esc_html_e( 'Contacto', 'reffki' ); ?></a>
+			<a href="<?php echo esc_url( reffki_url( 'servicios' ) ); ?>"><?php esc_html_e( 'Servicios', 'reffki' ); ?></a>
+			<a href="<?php echo esc_url( reffki_url( 'proyectos' ) ); ?>"><?php esc_html_e( 'Proyectos', 'reffki' ); ?></a>
+			<a href="<?php echo esc_url( reffki_url( 'nosotros' ) ); ?>"><?php esc_html_e( 'Nosotros', 'reffki' ); ?></a>
+			<a href="<?php echo esc_url( reffki_url( 'blog' ) ); ?>"><?php esc_html_e( 'Blog', 'reffki' ); ?></a>
+			<a href="<?php echo esc_url( reffki_url( 'contacto' ) ); ?>"><?php esc_html_e( 'Contacto', 'reffki' ); ?></a>
 		</div>
 	</div>
 </section>

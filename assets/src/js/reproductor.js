@@ -1,3 +1,4 @@
+import { T } from './textos.js';
 // Reproductor del video de Inicio (ReelScrub del diseño, sin React). Controles propios, atajos de teclado y,
 // antes de tocar nada, recorrer el video moviendo el ratón sobre él. El archivo no se pide hasta acercarse.
 
@@ -8,9 +9,6 @@ const ICONOS = {
 	mute: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>',
 	max: '<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
 	min: '<path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/>',
-};
-const T = {
-	es: { pausar: 'Pausar', reproducir: 'Reproducir', silenciar: 'Silenciar', sonido: 'Activar sonido', pantalla: 'Pantalla completa', salir: 'Salir de pantalla completa' },
 };
 
 const formato = (t) => {
@@ -53,16 +51,16 @@ function reproductor(marco) {
 		const silenciado = v.muted || v.volume === 0;
 		for (const b of [...q('reproducir')]) {
 			icono(b, jugando ? 'pause' : 'play');
-			b.setAttribute('aria-label', jugando ? T.es.pausar : T.es.reproducir);
+			b.setAttribute('aria-label', jugando ? T.pausar : T.reproducir);
 		}
 		for (const b of q('sonido')) {
 			icono(b, silenciado ? 'mute' : 'vol');
-			b.setAttribute('aria-label', silenciado ? T.es.sonido : T.es.silenciar);
+			b.setAttribute('aria-label', silenciado ? T.sonido : T.silenciar);
 		}
 		const enPantalla = document.fullscreenElement === marco;
 		for (const b of q('pantalla')) {
 			icono(b, enPantalla ? 'min' : 'max');
-			b.setAttribute('aria-label', enPantalla ? T.es.salir : T.es.pantalla);
+			b.setAttribute('aria-label', enPantalla ? T.salir : T.pantalla);
 		}
 		marco.classList.toggle('sc', !comprometido);
 		ui.classList.toggle('rk-vp-hid', !(mostrar || !jugando));

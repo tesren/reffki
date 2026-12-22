@@ -1,4 +1,5 @@
 import { escribir } from './manuscrito.js';
+import { T } from './textos.js';
 
 /** «Cuéntanos tu proyecto»: letras a mano, animación al entrar en pantalla, figuras que siguen al ratón y copiar el correo. */
 export function init() {
@@ -49,10 +50,10 @@ export function init() {
 		svg.setAttribute('class', 'stf-script ');
 		svg.setAttribute('aria-hidden', 'true');
 		svg.setAttribute('focusable', 'false');
-		Object.assign(svg.dataset, { manuscrito: 'copiado!', semilla: '11', cap: '0.78', paso: '0.035' });
+		Object.assign(svg.dataset, { manuscrito: T.copiado, semilla: '11', cap: '0.78', paso: '0.035' });
 		nota.replaceChildren(svg);
 		escribir(svg);
-		aviso.textContent = 'Correo copiado';
+		aviso.textContent = T.correoCopiado;
 		clearTimeout(reloj);
 		reloj = setTimeout(() => { nota.replaceChildren(); aviso.textContent = ''; }, 2400);
 	});

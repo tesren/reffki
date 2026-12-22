@@ -3,7 +3,7 @@ defined( 'ABSPATH' ) || exit;
 $pestanas = reffki_servicios_pestanas();
 ?>
 <section data-px="intro" class="svh">
-	<p class="svh-k"><?php esc_html_e( 'Servicios', 'reffki' ); ?></p>
+	<h1 class="svh-k"><?php esc_html_e( 'Servicios', 'reffki' ); ?></h1>
 	<p data-px="intro-texto" class="svh-p" aria-live="polite"><?php echo esc_html( $pestanas[0][1] ); ?></p>
 	<div data-px="pestanas" data-pestanas class="svh-t" role="tablist">
 		<?php foreach ( $pestanas as $i => $pestana ) : ?>

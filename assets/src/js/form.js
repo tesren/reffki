@@ -1,3 +1,4 @@
+import { T } from './textos.js';
 // Contact Form 7 hace el envío; aquí solo se cuida lo que el diseño muestra a su alrededor.
 
 const SIN = 'border-[var(--ink-muted)]/50 text-[var(--ink)] hover:border-[var(--ink)]'.split(' ');
@@ -39,10 +40,10 @@ function inicio(formulario) {
 		ok.setAttribute('role', 'status');
 		const p = document.createElement('p');
 		p.style.margin = '0';
-		p.textContent = `¡Gracias, ${quien}! Te escribimos muy pronto.`;
+		p.textContent = T.gracias(quien);
 		const otro = document.createElement('button');
 		otro.type = 'button';
-		otro.textContent = 'Enviar otro';
+		otro.textContent = T.otro;
 		otro.addEventListener('click', () => { restablecer(); ok.replaceWith(envoltorio); chips[0].focus({ preventScroll: true }); });
 		ok.append(p, otro);
 		envoltorio.replaceWith(ok);
@@ -111,7 +112,7 @@ export function init() {
 
 	// CF7 quita el aviso de un campo en cuanto cambia y el formulario sube: el clic en el botón de al lado se perdería.
 	// Como en el diseño, los avisos se revalidan solo al enviar.
-	document.addEventListener('change', (e) => e.target.closest?.('form.rf-form') && e.stopPropagation(), true);
+	document.addEventListener('change', (e) => e.target.closest?.('form.rf-form, form.stf-form') && e.stopPropagation(), true);
 
 	const reinicios = new WeakMap();
 	for (const formulario of document.querySelectorAll('form.rf-form')) reinicios.set(formulario, intereses(formulario));
@@ -132,7 +133,7 @@ export function init() {
 		if (!boton || !e.target.classList.contains('rf-form')) return;
 		boton.dataset.rotulo = boton.textContent;
 		boton.disabled = true;
-		boton.innerHTML = '<span class="flex items-center gap-3"><span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>Enviando</span>';
+		boton.innerHTML = '<span class="flex items-center gap-3"><span class="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent"></span>' + T.enviando + '</span>';
 	});
 	document.addEventListener('wpcf7submit', (e) => {
 		const boton = e.target.querySelector?.('button[type="submit"]');

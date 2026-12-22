@@ -13,7 +13,8 @@ $ok(get_option('show_on_front') === 'page' && (int) get_option('page_on_front') 
 if (function_exists('reffki_hero_videos')) {
 	$cuentas = ['reffki_hero_videos' => 19, 'reffki_laureles' => 15, 'reffki_logos' => 44, 'reffki_verticales' => 5];
 	foreach ($cuentas as $fn => $n) { $ok(count($fn()) === $n, "$fn: " . count($fn()) . " en vez de $n"); }
-	$existe = fn (string $url) => file_exists(str_replace(get_template_directory_uri(), get_template_directory(), $url));
+	$subidas = wp_upload_dir();
+	$existe = fn (string $url) => file_exists(str_replace([get_template_directory_uri(), $subidas['baseurl']], [get_template_directory(), $subidas['basedir']], $url));
 	foreach (reffki_hero_videos() as $src) { $ok($existe($src), "no existe $src"); }
 	$filas = reffki_laureles_filas();
 	$ok(count($filas[0]) === 5 && count($filas[1]) === 10, 'laureles por fila: ' . count($filas[0]) . ' y ' . count($filas[1]));

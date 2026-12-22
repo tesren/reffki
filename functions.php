@@ -1,10 +1,13 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 
+require get_template_directory() . '/inc/idioma.php';
 require get_template_directory() . '/inc/content.php';
 require get_template_directory() . '/inc/tipos.php';
 require get_template_directory() . '/inc/formularios.php';
 require get_template_directory() . '/inc/campos.php';
+require get_template_directory() . '/inc/imagenes.php';
+require get_template_directory() . '/inc/analitica.php';
 
 add_action( 'after_setup_theme', function () {
 	load_theme_textdomain( 'reffki', get_template_directory() . '/languages' );
@@ -53,7 +56,7 @@ add_filter( 'rest_endpoints', function ( array $rutas ): array {
  * Las reglas de reescritura del tipo "vertical" (/servicios/{slug}/) se actualizan solas una vez por versión del tema,
  * al activarlo o al subirlo a otro servidor, sin pasar por Ajustes → Enlaces permanentes.
  */
-const REFFKI_REGLAS_VERSION = '1';
+const REFFKI_REGLAS_VERSION = '2';
 function reffki_asegurar_reglas(): void {
 	if ( get_option( 'reffki_reglas' ) !== REFFKI_REGLAS_VERSION ) {
 		flush_rewrite_rules( false );

@@ -45,11 +45,17 @@ function reffki_datos( string $ruta ): array {
 	return file_exists( $archivo ) ? (array) json_decode( (string) file_get_contents( $archivo ), true ) : [];
 }
 
+/** La versión WebP de una imagen del tema si ya se generó (tools/optimizar-imagenes.sh); si no, la original. */
+function reffki_asset_ligero( string $ruta ): string {
+	$webp = (string) preg_replace( '/\.(png|jpe?g)$/', '.webp', $ruta );
+	return reffki_asset( file_exists( get_template_directory() . "/assets/$webp" ) ? $webp : $ruta );
+}
+
 /** Los 15 laureles, en el orden del diseño. `fila`: 0 = la de arriba (5), 1 = la de abajo (10). */
 function reffki_laureles(): array {
 	return array_map( fn ( $l ) => [
 		'name' => $l['name'],
-		'src'  => reffki_asset( "img/laureles/{$l['archivo']}" ),
+		'src'  => reffki_asset_ligero( "img/laureles/{$l['archivo']}" ),
 		'fila' => (int) $l['fila'],
 	], reffki_datos( 'img/laureles/laureles.json' ) );
 }
@@ -67,7 +73,7 @@ function reffki_laureles_filas(): array {
 function reffki_logos(): array {
 	return array_map( fn ( $l ) => [
 		'name' => $l['name'],
-		'src'  => reffki_asset( "img/logos/{$l['archivo']}" ),
+		'src'  => reffki_asset_ligero( "img/logos/{$l['archivo']}" ),
 		'ig'   => (string) $l['ig'],
 	], reffki_datos( 'img/logos/logos.json' ) );
 }
@@ -77,13 +83,13 @@ function reffki_verticales(): array {
 		'id'    => $v[0],
 		'name'  => $v[1],
 		'image' => reffki_asset( "media/{$v[2]}" ),
-		'url'   => 'fotografia' === $v[0] ? home_url( '/fotografia/' ) : home_url( "/servicios/{$v[0]}/" ),
+		'url'   => reffki_url( 'fotografia' === $v[0] ? 'fotografia' : "servicios/{$v[0]}" ),
 	], [
-		[ 'real-estate', __( 'Real Estate', 'reffki' ), 'real-estate.jpg' ],
-		[ 'turismo', __( 'Turismo', 'reffki' ), 'turismo-costa.jpg' ],
-		[ 'storytelling', __( 'Storytelling', 'reffki' ), 'storytelling-campo.jpg' ],
-		[ 'produccion', __( 'Servicios de producción', 'reffki' ), 'produccion.jpg' ],
-		[ 'fotografia', __( 'Fotografía fija', 'reffki' ), 'foto-fija.jpg' ],
+		[ 'real-estate', __( 'Real Estate', 'reffki' ), 'real-estate.webp' ],
+		[ 'turismo', __( 'Turismo', 'reffki' ), 'turismo-costa.webp' ],
+		[ 'storytelling', __( 'Storytelling', 'reffki' ), 'storytelling-campo.webp' ],
+		[ 'produccion', __( 'Servicios de producción', 'reffki' ), 'produccion.webp' ],
+		[ 'fotografia', __( 'Fotografía fija', 'reffki' ), 'foto-fija.webp' ],
 	] );
 }
 
@@ -182,15 +188,37 @@ function reffki_galeria( string $clave ): array {
 	if ( ! isset( $datos[ $clave ] ) ) {
 		return [];
 	}
-	$d       = $datos[ $clave ];
-	$piezas  = [];
-	for ( $i = 1; $i <= 9; $i++ ) {
+	$d = $datos[ $clave ];
+	// Las fotos se eligen al editar la vertical (o la página Fotografía fija); la versión en español sirve para
+	// los dos idiomas. Lo que esté sin elegir usa las fotos que trae el tema.
+	$id       = reffki_galeria_entrada( $clave );
+	$piezas   = [];
+	foreach ( $id ? get_post_meta( $id, REFFKI_META_GALERIA ) : [] as $foto ) {
+		$src = reffki_foto_url( (int) $foto );
+		if ( ! $src ) {
+			continue;
+		}
+		$cat      = (string) get_post_meta( (int) $foto, REFFKI_META_CATEGORIA, true );
 		$piezas[] = [
-			'src'      => reffki_asset( "img/galeria/{$d['prefijo']}-grid-$i.jpg" ),
-			'cat'      => $d['cats'][ $i - 1 ] ?? '',
-			'posicion' => 'tur-grid-4' === "{$d['prefijo']}-grid-$i" ? '30% 50%' : '',
+			'src'      => $src,
+			'cat'      => 'real-estate' === $clave && isset( reffki_galeria_categorias()[ $cat ] ) ? $cat : '',
+			'posicion' => (string) get_post_meta( (int) $foto, REFFKI_META_ENCUADRE, true ),
+			'alt'      => (string) get_post_meta( (int) $foto, '_wp_attachment_image_alt', true ), // se escribe en la biblioteca
+			'id'       => (int) $foto,
 		];
 	}
+	if ( ! $piezas ) {
+		for ( $i = 1; $i <= 9; $i++ ) {
+			$piezas[] = [
+				'src'      => reffki_asset( "img/galeria/{$d['prefijo']}-grid-$i.jpg" ),
+				'cat'      => $d['cats'][ $i - 1 ] ?? '',
+				'posicion' => 'tur-grid-4' === "{$d['prefijo']}-grid-$i" ? '30% 50%' : '',
+			];
+		}
+	}
+	$elegida = fn ( string $meta ) => $id ? (int) get_post_meta( $id, $meta, true ) : 0;
+	$suelta  = fn ( string $meta, int $n, string $tamano ) => reffki_foto_url( $elegida( $meta ), $tamano )
+		?: reffki_asset( "img/galeria/{$d['prefijo']}-ban-$n.jpg" );
 	return [
 		'nombre'   => $d['nombre'],
 		'titular'  => $d['titular'],
@@ -198,9 +226,16 @@ function reffki_galeria( string $clave ): array {
 		'pregunta' => $d['pregunta'],
 		'etiqueta' => $d['nombre'],
 		'texto'    => $d['texto'],
-		'imagen'   => reffki_asset( "img/galeria/{$d['prefijo']}-ban-1.jpg" ),
-		'fondo'    => reffki_asset( "img/galeria/{$d['prefijo']}-ban-2.jpg" ),
+		'imagen'    => $suelta( REFFKI_META_COTIZA, 1, 'reffki-ancha' ),
+		'imagen_id' => $elegida( REFFKI_META_COTIZA ),
+		'fondo'     => $suelta( REFFKI_META_FONDO, 2, 'large' ),
 	];
+}
+
+/** ID de la entrada donde se administran las fotos de una galería (vertical o página Fotografía fija), o 0. */
+function reffki_galeria_entrada( string $clave ): int {
+	$entrada = 'foto' === $clave ? get_page_by_path( 'fotografia' ) : get_page_by_path( $clave, OBJECT, 'vertical' );
+	return $entrada ? $entrada->ID : 0;
 }
 
 /** Filtros de la galería de Real Estate (clave => rótulo), en el orden del diseño. */
@@ -288,9 +323,9 @@ function reffki_proyectos_filtros(): array {
 /** Tarjetas "Próximamente" del blog mientras no haya entradas publicadas. */
 function reffki_blog_provisionales(): array {
 	return [
-		[ 'image' => reffki_asset( 'media/real-estate.jpg' ), 'cat' => __( 'Real estate', 'reffki' ), 'title' => __( 'Cómo preparar tu propiedad para un rodaje', 'reffki' ), 'text' => __( 'Luz, orden y horarios: lo que hace que una casa se vea como se vive.', 'reffki' ) ],
-		[ 'image' => reffki_asset( 'media/turismo-costa.jpg' ), 'cat' => __( 'Turismo', 'reffki' ), 'title' => __( 'Por qué el video vende destinos antes que la foto', 'reffki' ), 'text' => __( 'El deseo de estar ahí empieza en los primeros tres segundos.', 'reffki' ) ],
-		[ 'image' => reffki_asset( 'media/produccion.jpg' ), 'cat' => __( 'Detrás de cámara', 'reffki' ), 'title' => __( 'Un día en set con el crew de Reffki', 'reffki' ), 'text' => __( 'Del call sheet a la última toma, así se ve una producción por dentro.', 'reffki' ) ],
+		[ 'image' => reffki_asset( 'media/real-estate.webp' ), 'cat' => __( 'Real estate', 'reffki' ), 'title' => __( 'Cómo preparar tu propiedad para un rodaje', 'reffki' ), 'text' => __( 'Luz, orden y horarios: lo que hace que una casa se vea como se vive.', 'reffki' ) ],
+		[ 'image' => reffki_asset( 'media/turismo-costa.webp' ), 'cat' => __( 'Turismo', 'reffki' ), 'title' => __( 'Por qué el video vende destinos antes que la foto', 'reffki' ), 'text' => __( 'El deseo de estar ahí empieza en los primeros tres segundos.', 'reffki' ) ],
+		[ 'image' => reffki_asset( 'media/produccion.webp' ), 'cat' => __( 'Detrás de cámara', 'reffki' ), 'title' => __( 'Un día en set con el crew de Reffki', 'reffki' ), 'text' => __( 'Del call sheet a la última toma, así se ve una producción por dentro.', 'reffki' ) ],
 	];
 }
 

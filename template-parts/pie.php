@@ -24,7 +24,7 @@ $estilo_director = 'display: inline; font-style: italic; text-decoration: underl
 ?>
 <footer class="gf">
 	<div data-px="footer" class="gf-p">
-		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="gf-logo" aria-label="Reffki Films"><img data-px="footer-logo" src="<?php echo esc_url( reffki_asset( 'media/logo-stack-footer.png' ) ); ?>" alt="REFFKI Films" draggable="false"></a>
+		<a href="<?php echo esc_url( reffki_inicio_url() ); ?>" class="gf-logo" aria-label="Reffki Films"><img data-px="footer-logo" src="<?php echo esc_url( reffki_asset( 'media/logo-stack-footer.webp' ) ); ?>" loading="lazy" alt="REFFKI Films" draggable="false"></a>
 		<div class="gf-body">
 			<div class="gf-cols">
 				<div data-px="footer-col-0" class="gf-col">
@@ -44,7 +44,7 @@ $estilo_director = 'display: inline; font-style: italic; text-decoration: underl
 				</div>
 				<div data-px="footer-col-2" class="gf-col">
 					<h4><?php esc_html_e( 'Menú', 'reffki' ); ?></h4>
-					<?php foreach ( $menu as $slug => $texto ) : ?><a href="<?php echo esc_url( home_url( "/$slug/" ) ); ?>"><?php echo esc_html( $texto ); ?></a><?php endforeach; ?>
+					<?php foreach ( $menu as $slug => $texto ) : ?><a href="<?php echo esc_url( reffki_url( $slug ) ); ?>"><?php echo esc_html( $texto ); ?></a><?php endforeach; ?>
 				</div>
 				<?php if ( ! is_front_page() ) : // La portada va sin la ilustración, como el diseño. ?>
 				<div data-px="footer-arte" class="gf-art" role="img" aria-label="<?php esc_attr_e( 'Ilustración de Nano con cámara y André con claqueta', 'reffki' ); ?>"><?php echo reffki_svg( 'footer-art' ); // phpcs:ignore -- SVG propio del tema. ?></div>

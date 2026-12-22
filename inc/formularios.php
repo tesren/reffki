@@ -1,7 +1,7 @@
 <?php
 /**
  * Formularios del sitio con Contact Form 7: el tema pone el marcado y los estilos; CF7, el envío.
- * Cada formulario es un `wpcf7_contact_form` con slug `reffki-{clave}-{idioma}` (la etapa 4 añade `-en`).
+ * Cada formulario es un `wpcf7_contact_form` con slug `reffki-{clave}-{idioma}` (`es` o `en`).
  */
 defined( 'ABSPATH' ) || exit;
 
@@ -53,7 +53,7 @@ function reffki_formulario_resultado( int $id ): ?array {
  * @param string $clave `inicio` o `contacto`.
  */
 function reffki_formulario( string $clave ): string {
-	$id = reffki_formulario_id( $clave );
+	$id = reffki_formulario_id( $clave, reffki_idioma() ) ?: reffki_formulario_id( $clave );
 	// Sin Contact Form 7, o sin el plugin que aporta [honeypot], el formulario mostraría etiquetas sueltas: se ofrece WhatsApp.
 	$tiene_honeypot = class_exists( 'WPCF7_FormTagsManager' ) && WPCF7_FormTagsManager::get_instance()->tag_type_exists( 'honeypot' );
 	if ( ! $id || ! function_exists( 'wpcf7_enqueue_scripts' ) || ! $tiene_honeypot ) {

@@ -1,6 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
-$clave = get_post_field( 'post_name', get_queried_object_id() );
+$clave = reffki_clave();
 if ( ! reffki_galeria( $clave ) || 'foto' === $clave ) {
 	global $wp_query;
 	$wp_query->set_404();
